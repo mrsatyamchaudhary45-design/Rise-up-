@@ -1,0 +1,1611 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="RiseUp">
+<meta name="theme-color" id="themeColorMeta" content="#ffffff">
+<title>RiseUp — Your Daily Growth App</title>
+<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Satoshi:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+[data-theme="light"]{--bg:#f7f6f2;--card:#fff;--card2:#f0efe9;--border:#ebe9e3;--border2:#d4d0c8;--text:#1a1916;--muted:#888780;--muted2:#b5b3ac;--accent:#2d6a4f;--al:#e8f5ef;--accent2:#e76f51;--a2l:#fdf0ec;--blue:#2563eb;--bl:#eff6ff;--purple:#7c3aed;--pl:#f5f3ff;--amber:#d97706;--ambl:#fffbeb;--red:#dc2626;--sh:0 1px 3px rgba(0,0,0,.06),0 4px 12px rgba(0,0,0,.04);--shlg:0 4px 16px rgba(0,0,0,.08),0 12px 32px rgba(0,0,0,.06);--nav:rgba(255,255,255,.94)}
+[data-theme="dark"]{--bg:#0d0d12;--card:#15151e;--card2:#1c1c28;--border:#252535;--border2:#303045;--text:#f0f0f8;--muted:#7070a0;--muted2:#505070;--accent:#52b788;--al:rgba(82,183,136,.12);--accent2:#ff7d5c;--a2l:rgba(255,125,92,.12);--blue:#60a5fa;--bl:rgba(96,165,250,.1);--purple:#a78bfa;--pl:rgba(167,139,250,.1);--amber:#fbbf24;--ambl:rgba(251,191,36,.1);--red:#f87171;--sh:0 1px 3px rgba(0,0,0,.3),0 4px 12px rgba(0,0,0,.2);--shlg:0 4px 16px rgba(0,0,0,.4),0 12px 32px rgba(0,0,0,.3);--nav:rgba(13,13,18,.96)}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--text);font-family:'Satoshi',sans-serif;min-height:100vh;overflow-x:hidden;padding-bottom:90px;transition:background .3s,color .3s}
+
+/* SPLASH */
+#splash{position:fixed;inset:0;background:var(--text);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .5s}
+.splash-logo{font-size:72px;animation:splashBounce 1s ease infinite alternate;margin-bottom:16px}
+.splash-title{font-family:'Clash Display',sans-serif;font-weight:700;font-size:36px;color:white;margin-bottom:6px}
+.splash-title span{color:#74c69d}
+.splash-sub{font-size:14px;color:rgba(255,255,255,.4)}
+.splash-bar{width:160px;height:3px;background:rgba(255,255,255,.15);border-radius:100px;margin-top:24px;overflow:hidden}
+.splash-bar-fill{height:100%;width:0;background:linear-gradient(90deg,var(--accent),#74c69d);border-radius:100px;animation:splashLoad 1.8s ease forwards}
+@keyframes splashBounce{from{transform:translateY(0) scale(1)}to{transform:translateY(-12px) scale(1.05)}}
+@keyframes splashLoad{from{width:0}to{width:100%}}
+
+/* ONBOARD */
+#onboard{position:fixed;inset:0;background:var(--bg);z-index:1000;display:none;flex-direction:column;align-items:center;justify-content:center;padding:32px;text-align:center}
+.ob-logo{font-size:60px;margin-bottom:14px}
+.ob-title{font-family:'Clash Display',sans-serif;font-weight:700;font-size:30px;margin-bottom:8px}
+.ob-title span{color:var(--accent)}
+.ob-sub{font-size:14px;color:var(--muted);margin-bottom:32px;line-height:1.6;max-width:280px}
+.ob-input{width:100%;max-width:300px;padding:15px 20px;border-radius:16px;border:2px solid var(--border);background:var(--card);font-family:'Satoshi',sans-serif;font-size:16px;color:var(--text);outline:none;text-align:center;margin-bottom:12px;transition:border-color .2s}
+.ob-input:focus{border-color:var(--accent)}
+.ob-input::placeholder{color:var(--muted2)}
+.ob-btn{width:100%;max-width:300px;padding:15px;background:var(--text);border:none;border-radius:16px;color:var(--bg);font-family:'Clash Display',sans-serif;font-weight:700;font-size:15px;cursor:pointer}
+.ob-btn:active{transform:scale(.97)}
+
+/* NAV */
+.nav{position:fixed;bottom:0;left:0;right:0;background:var(--nav);backdrop-filter:blur(20px);border-top:1px solid var(--border);display:flex;z-index:100;padding:8px 0 max(8px,env(safe-area-inset-bottom));box-shadow:0 -4px 20px rgba(0,0,0,.06)}
+.nav-btn{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;cursor:pointer;transition:all .2s;background:none;border:none;color:var(--muted2);font-family:'Satoshi',sans-serif;font-size:10px;font-weight:500}
+.nav-icon{font-size:22px;transition:transform .2s}
+.nav-btn.active{color:var(--accent)}
+.nav-btn.active .nav-icon{transform:translateY(-2px) scale(1.1)}
+
+/* PAGES */
+.page{display:none;z-index:1;position:relative}
+.page.active{display:block}
+.container{max-width:430px;margin:0 auto;padding:20px 16px}
+
+/* HERO */
+.hero{background:var(--text);border-radius:24px;padding:22px;margin-bottom:16px;position:relative;overflow:hidden;box-shadow:var(--shlg);animation:fadeDown .5s ease}
+.hero::after{content:'';position:absolute;bottom:-50px;left:-50px;width:180px;height:180px;background:radial-gradient(circle,rgba(82,183,136,.25) 0%,transparent 70%);border-radius:50%;pointer-events:none}
+.hero-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px}
+.hero-greeting{font-family:'Clash Display',sans-serif;font-weight:700;font-size:21px;color:white;line-height:1.25}
+.hero-greeting span{color:#74c69d}
+.hero-date{font-size:12px;color:rgba(255,255,255,.4);margin-top:3px}
+.hero-btns{display:flex;gap:8px}
+.icon-btn{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:10px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px;flex-shrink:0;transition:all .2s}
+.icon-btn:active{transform:scale(.9)}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;position:relative;z-index:1}
+.hero-stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:11px 8px;text-align:center}
+.hero-stat-num{font-family:'Clash Display',sans-serif;font-weight:700;font-size:22px;color:white;line-height:1}
+.hero-stat-label{font-size:10px;color:rgba(255,255,255,.4);margin-top:3px;text-transform:uppercase;letter-spacing:.4px}
+
+/* QUOTE */
+.quote-card{background:var(--accent);border-radius:20px;padding:18px;margin-bottom:16px;position:relative;overflow:hidden;cursor:pointer;animation:fadeUp .5s ease .1s both}
+.quote-card::before{content:'"';position:absolute;top:-10px;left:14px;font-size:80px;color:rgba(255,255,255,.1);font-family:Georgia,serif;line-height:1}
+.quote-text{font-size:14px;color:white;line-height:1.6;font-style:italic;position:relative;z-index:1;margin-bottom:8px}
+.quote-author{font-size:11px;color:rgba(255,255,255,.6);font-weight:600}
+.quote-tap{font-size:10px;color:rgba(255,255,255,.35);margin-top:5px;text-align:right}
+
+/* SECTION */
+.sec-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.sec-title{font-family:'Clash Display',sans-serif;font-weight:600;font-size:18px}
+.sec-link{font-size:12px;color:var(--accent);font-weight:600;cursor:pointer;background:none;border:none;font-family:'Satoshi',sans-serif}
+
+/* PROG */
+.prog-card{background:var(--card);border:1.5px solid var(--border);border-radius:18px;padding:16px;margin-bottom:16px;box-shadow:var(--sh)}
+.bar-track{background:var(--border);border-radius:100px;height:8px;overflow:hidden}
+.bar-fill{height:100%;border-radius:100px;background:linear-gradient(90deg,var(--accent),#52b788);transition:width .9s cubic-bezier(.34,1.56,.64,1)}
+
+/* CARD */
+.card{background:var(--card);border:1.5px solid var(--border);border-radius:20px;padding:18px;margin-bottom:16px;box-shadow:var(--sh);animation:fadeUp .5s ease both}
+.card-title{font-family:'Clash Display',sans-serif;font-weight:700;font-size:15px;margin-bottom:14px}
+
+/* HABIT */
+.habits-list{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
+.habit-card{background:var(--card);border:1.5px solid var(--border);border-radius:16px;padding:14px 16px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:all .2s;box-shadow:var(--sh);animation:fadeUp .4s ease both;position:relative;overflow:hidden}
+.habit-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--hc,var(--accent));border-radius:0 3px 3px 0}
+.habit-card.done{background:var(--al);border-color:rgba(82,183,136,.2)}
+.habit-card.done::before{background:var(--accent)}
+.habit-card:active{transform:scale(.98)}
+.h-emoji{width:42px;height:42px;border-radius:12px;background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;transition:transform .3s}
+.habit-card.done .h-emoji{transform:scale(1.08) rotate(6deg)}
+.h-info{flex:1;min-width:0}
+.h-name{font-family:'Clash Display',sans-serif;font-weight:600;font-size:14px;margin-bottom:2px}
+.habit-card.done .h-name{color:var(--accent)}
+.h-meta{font-size:11px;color:var(--muted2)}
+.h-actions{display:flex;gap:8px;align-items:center}
+.del-btn{width:28px;height:28px;border-radius:8px;background:rgba(220,38,38,.1);border:none;color:var(--red);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .2s;flex-shrink:0}
+.habit-card:hover .del-btn,.time-card:hover .del-btn{opacity:1}
+.check-box{width:28px;height:28px;border-radius:8px;border:2px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:14px;transition:all .3s;flex-shrink:0;background:var(--card)}
+.habit-card.done .check-box{background:var(--accent);border-color:var(--accent);color:white}
+
+/* ADD PANEL */
+.add-panel{background:var(--card);border:1.5px solid var(--border);border-radius:20px;padding:18px;margin-bottom:16px;box-shadow:var(--sh);animation:fadeUp .5s ease .3s both}
+.add-title{font-family:'Clash Display',sans-serif;font-weight:600;font-size:15px;margin-bottom:14px}
+.input-row{display:flex;gap:10px;margin-bottom:12px}
+.emoji-btn{width:46px;height:46px;border-radius:12px;background:var(--bg);border:1.5px solid var(--border);font-size:20px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;transition:all .2s}
+.emoji-btn:active{transform:scale(.93)}
+.text-input{flex:1;background:var(--bg);border:1.5px solid var(--border);border-radius:12px;padding:12px 14px;color:var(--text);font-family:'Satoshi',sans-serif;font-size:14px;outline:none;transition:border-color .2s,background .2s;width:100%}
+.text-input:focus{border-color:var(--accent);background:var(--card)}
+.text-input::placeholder{color:var(--muted2)}
+.emoji-grid{display:none;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:12px;background:var(--bg);border-radius:12px;padding:10px;border:1px solid var(--border)}
+.emoji-grid.show{display:grid}
+.eg-opt{font-size:20px;text-align:center;padding:5px;border-radius:8px;cursor:pointer;transition:background .15s}
+.eg-opt:hover{background:var(--border)}
+.color-row{display:flex;gap:8px;margin-bottom:14px}
+.cdot{width:22px;height:22px;border-radius:50%;cursor:pointer;transition:transform .2s;border:2.5px solid transparent;flex-shrink:0}
+.cdot.sel{transform:scale(1.3);border-color:var(--text)}
+.primary-btn{width:100%;padding:13px;background:var(--text);border:none;border-radius:14px;color:var(--bg);font-family:'Clash Display',sans-serif;font-weight:600;font-size:14px;cursor:pointer;transition:all .2s;letter-spacing:.3px}
+.primary-btn:active{transform:scale(.97);opacity:.9}
+.empty{text-align:center;padding:28px;color:var(--muted2);font-size:13px;display:none}
+.empty.show{display:block}
+.empty-icon{font-size:36px;margin-bottom:8px}
+.small-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;font-weight:600}
+
+/* WATER */
+.glass{font-size:24px;cursor:pointer;transition:all .2s;filter:grayscale(1) opacity(.25);padding:4px;border-radius:8px}
+.glass.filled{filter:none}
+.glass:active{transform:scale(1.2)}
+.water-btn{flex:1;padding:11px;border-radius:12px;border:none;font-family:'Clash Display',sans-serif;font-weight:600;font-size:13px;cursor:pointer;transition:all .2s}
+.water-btn.add{background:var(--blue);color:white}
+.water-btn.remove{background:var(--bl);color:var(--blue);border:1.5px solid rgba(96,165,250,.2)}
+.water-btn:active{transform:scale(.97)}
+
+/* POMO */
+.pomo-ring{width:170px;height:170px;border-radius:50%;background:conic-gradient(var(--accent2) 0%,var(--bg) 0);display:flex;align-items:center;justify-content:center;margin:0 auto 18px;position:relative;transition:background .5s}
+.pomo-ring::before{content:'';position:absolute;inset:12px;background:var(--card);border-radius:50%}
+.pomo-time{font-family:'Clash Display',sans-serif;font-weight:700;font-size:40px;color:var(--text);line-height:1;position:relative;z-index:1}
+.pomo-label{font-size:10px;color:var(--muted2);text-transform:uppercase;letter-spacing:.5px;margin-top:3px;font-weight:600;position:relative;z-index:1}
+.pomo-mode-btn{padding:7px 14px;border-radius:20px;border:1.5px solid var(--border);background:var(--bg);font-family:'Satoshi',sans-serif;font-size:12px;font-weight:600;cursor:pointer;color:var(--muted);transition:all .2s}
+.pomo-mode-btn.active{background:var(--accent2);border-color:var(--accent2);color:white}
+.pomo-btn{width:54px;height:54px;border-radius:50%;border:none;display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer;transition:all .2s}
+.pomo-btn.main{background:var(--accent2);color:white;width:62px;height:62px;font-size:22px;box-shadow:0 4px 16px rgba(231,111,81,.3)}
+.pomo-btn.secondary{background:var(--bg);color:var(--muted)}
+.pomo-btn:active{transform:scale(.93)}
+
+/* STEPS */
+.steps-bar-bg{background:var(--pl);border-radius:100px;height:10px;overflow:hidden}
+.steps-bar-fill{height:100%;border-radius:100px;background:linear-gradient(90deg,var(--purple),#a78bfa);transition:width .8s cubic-bezier(.34,1.56,.64,1)}
+.steps-btn{flex:1;padding:12px;border-radius:12px;border:none;font-family:'Clash Display',sans-serif;font-weight:600;font-size:13px;cursor:pointer;transition:all .2s}
+.steps-btn.purple{background:var(--purple);color:white}
+.steps-btn.light{background:var(--pl);color:var(--purple)}
+.steps-btn:active{transform:scale(.97)}
+
+/* TIME */
+.time-list{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
+.time-card{background:var(--card);border:1.5px solid var(--border);border-radius:16px;padding:14px 16px;display:flex;align-items:center;gap:12px;box-shadow:var(--sh);animation:fadeUp .4s ease both;position:relative;overflow:hidden}
+.time-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--tc,var(--accent));border-radius:0 3px 3px 0}
+.time-badge{background:var(--bg);border:1.5px solid var(--border);border-radius:10px;padding:6px 10px;font-family:'Clash Display',sans-serif;font-weight:700;font-size:13px;color:var(--tc,var(--accent));flex-shrink:0;white-space:nowrap;min-width:68px;text-align:center}
+.time-info{flex:1;min-width:0}
+.time-title{font-family:'Clash Display',sans-serif;font-weight:600;font-size:14px;margin-bottom:2px}
+.time-days{font-size:11px;color:var(--muted2)}
+.notif-pill{font-size:11px;background:var(--al);color:var(--accent);border-radius:8px;padding:3px 8px;flex-shrink:0}
+.notif-pill.off{background:var(--bg);color:var(--muted2)}
+.edit-btn{width:28px;height:28px;border-radius:8px;background:var(--al);border:none;color:var(--accent);font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .2s;flex-shrink:0}
+.time-card:hover .edit-btn{opacity:1}
+.days-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.day-chip{padding:5px 10px;border-radius:20px;background:var(--bg);border:1.5px solid var(--border);font-size:11px;font-weight:600;cursor:pointer;transition:all .2s;color:var(--muted);user-select:none}
+.day-chip.sel{background:var(--al);border-color:rgba(82,183,136,.3);color:var(--accent)}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.toggle-label{font-size:13px;color:var(--muted)}
+.toggle{width:44px;height:25px;background:var(--border2);border-radius:100px;position:relative;cursor:pointer;transition:background .3s;flex-shrink:0}
+.toggle.on{background:var(--accent)}
+.toggle::after{content:'';position:absolute;top:3px;left:3px;width:19px;height:19px;background:white;border-radius:50%;transition:left .3s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.toggle.on::after{left:22px}
+.notif-banner{background:var(--al);border:1.5px solid rgba(82,183,136,.2);border-radius:14px;padding:12px 14px;margin-bottom:16px;display:flex;align-items:center;gap:10px;font-size:12px;color:var(--accent)}
+
+/* DIARY */
+.mood-opt{font-size:28px;cursor:pointer;padding:6px;border-radius:12px;transition:all .2s;opacity:.3;transform:scale(.85)}
+.mood-opt.sel{opacity:1;transform:scale(1.15);background:var(--bg)}
+.diary-ta{width:100%;background:var(--bg);border:1.5px solid var(--border);border-radius:14px;padding:14px;color:var(--text);font-family:'Satoshi',sans-serif;font-size:14px;line-height:1.7;outline:none;resize:none;min-height:160px;transition:border-color .2s}
+.diary-ta:focus{border-color:var(--accent);background:var(--card)}
+.diary-ta::placeholder{color:var(--muted2)}
+.entry-card{background:var(--card);border:1.5px solid var(--border);border-radius:16px;padding:14px 16px;cursor:pointer;box-shadow:var(--sh);animation:fadeUp .4s ease both;transition:all .2s}
+.entry-card:hover{border-color:rgba(82,183,136,.3);box-shadow:var(--shlg)}
+
+/* BADGES */
+.badge-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.badge-item{background:var(--card);border:1.5px solid var(--border);border-radius:16px;padding:14px 10px;text-align:center;box-shadow:var(--sh);transition:all .2s}
+.badge-item.earned{border-color:rgba(251,191,36,.4);background:var(--ambl)}
+.badge-item.locked{opacity:.4;filter:grayscale(.8)}
+.badge-icon{font-size:28px;margin-bottom:6px}
+.badge-name{font-family:'Clash Display',sans-serif;font-weight:600;font-size:11px;margin-bottom:2px}
+.badge-desc{font-size:10px;color:var(--muted2);line-height:1.3}
+.badge-earned-tag{font-size:9px;font-weight:700;color:var(--amber);text-transform:uppercase;letter-spacing:.3px;margin-top:4px}
+
+/* STATS */
+.stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:16px}
+.stat-box{background:var(--card);border:1.5px solid var(--border);border-radius:16px;padding:14px;box-shadow:var(--sh)}
+.stat-box-num{font-family:'Clash Display',sans-serif;font-weight:800;font-size:28px;line-height:1;margin-bottom:3px}
+.stat-box-label{font-size:11px;color:var(--muted2);text-transform:uppercase;letter-spacing:.4px}
+.week-bar-row{display:flex;gap:6px;align-items:flex-end;height:80px;margin-bottom:8px}
+.week-bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%}
+.week-bar-track{flex:1;width:100%;background:var(--border);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.week-bar-fill{width:100%;border-radius:6px;background:linear-gradient(180deg,var(--accent),#52b788);transition:height .8s cubic-bezier(.34,1.56,.64,1)}
+.week-bar-label{font-size:10px;color:var(--muted2);font-weight:600}
+
+/* PROFILE */
+.profile-hero{background:var(--text);border-radius:22px;padding:20px;margin-bottom:16px;box-shadow:var(--shlg);animation:fadeDown .5s ease}
+.profile-avatar{width:58px;height:58px;border-radius:18px;background:linear-gradient(135deg,var(--accent),#52b788);display:flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:12px}
+.profile-name{font-family:'Clash Display',sans-serif;font-weight:700;font-size:22px;color:white;margin-bottom:3px}
+.profile-sub{font-size:12px;color:rgba(255,255,255,.4)}
+.profile-stat-row{display:flex;gap:10px;margin-top:14px}
+.profile-stat{flex:1;background:rgba(255,255,255,.08);border-radius:12px;padding:10px;text-align:center}
+.profile-stat-n{font-family:'Clash Display',sans-serif;font-weight:700;font-size:20px;color:white}
+.profile-stat-l{font-size:10px;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.4px}
+
+/* SHARE CARD */
+.share-card{background:var(--text);border-radius:20px;padding:20px;margin-bottom:16px;position:relative;overflow:hidden;box-shadow:var(--shlg);animation:fadeUp .5s ease both}
+.share-card::before{content:'';position:absolute;top:-60px;right:-60px;width:200px;height:200px;background:radial-gradient(circle,rgba(82,183,136,.2) 0%,transparent 70%);border-radius:50%}
+.share-preview{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:16px;margin-bottom:14px;position:relative;z-index:1}
+.share-preview-title{font-family:'Clash Display',sans-serif;font-weight:700;font-size:16px;color:white;margin-bottom:4px}
+.share-preview-sub{font-size:12px;color:rgba(255,255,255,.5);margin-bottom:12px}
+.share-stats-row{display:flex;gap:8px}
+.share-stat{flex:1;background:rgba(255,255,255,.08);border-radius:10px;padding:8px;text-align:center}
+.share-stat-n{font-family:'Clash Display',sans-serif;font-weight:700;font-size:18px;color:white;line-height:1}
+.share-stat-l{font-size:10px;color:rgba(255,255,255,.4);margin-top:2px;text-transform:uppercase;letter-spacing:.3px}
+.share-btn-row{display:flex;gap:8px;position:relative;z-index:1}
+.share-btn{flex:1;padding:11px;border-radius:12px;border:none;font-family:'Clash Display',sans-serif;font-weight:600;font-size:12px;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:6px}
+.share-btn:active{transform:scale(.97)}
+.share-btn.whatsapp{background:#25d366;color:white}
+.share-btn.copy{background:rgba(255,255,255,.12);color:white;border:1px solid rgba(255,255,255,.15)}
+.share-btn.image{background:var(--accent);color:white}
+
+/* ACHIEVEMENT POPUP */
+.achieve-popup{position:fixed;top:16px;left:50%;transform:translateX(-50%) translateY(-120px);background:var(--card);border:2px solid var(--amber);border-radius:20px;padding:14px 20px;z-index:600;transition:transform .5s cubic-bezier(.34,1.56,.64,1);box-shadow:var(--shlg);text-align:center;min-width:240px;white-space:nowrap}
+.achieve-popup.show{transform:translateX(-50%) translateY(0)}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:500;display:none;align-items:flex-end;justify-content:center;backdrop-filter:blur(4px)}
+.modal-overlay.show{display:flex}
+.modal-box{background:var(--card);border-radius:24px 24px 0 0;padding:24px 20px 40px;width:100%;max-width:430px;animation:slideUp .3s ease;max-height:88vh;overflow-y:auto}
+.modal-title{font-family:'Clash Display',sans-serif;font-weight:700;font-size:18px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center}
+.modal-close{background:var(--bg);border:1.5px solid var(--border);border-radius:10px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;color:var(--muted)}
+
+/* TOAST */
+.toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%) translateY(60px);background:var(--text);border-radius:20px;padding:11px 22px;font-size:13px;font-weight:500;color:var(--bg);z-index:300;transition:transform .4s cubic-bezier(.34,1.56,.64,1);white-space:nowrap;pointer-events:none;box-shadow:var(--shlg)}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+/* SUBTABS */
+.sub-tabs{display:flex;gap:6px;margin-bottom:18px;background:var(--bg);border-radius:14px;padding:4px;border:1.5px solid var(--border);overflow-x:auto}
+.sub-tab{flex-shrink:0;padding:9px 14px;border-radius:10px;border:none;font-family:'Clash Display',sans-serif;font-weight:600;font-size:12px;cursor:pointer;transition:all .2s;white-space:nowrap}
+.sub-tab.active{background:var(--card);color:var(--text);box-shadow:var(--sh)}
+.sub-tab:not(.active){background:transparent;color:var(--muted)}
+
+/* SETTINGS ROW */
+.settings-row{display:flex;justify-content:space-between;align-items:center;padding:13px 14px;background:var(--bg);border-radius:13px;margin-bottom:8px}
+.settings-row-left{display:flex;flex-direction:column;gap:2px}
+.settings-row-title{font-size:14px;font-weight:500}
+.settings-row-sub{font-size:11px;color:var(--muted2)}
+
+/* LANG TOGGLE */
+.lang-toggle{display:flex;background:var(--bg);border:1.5px solid var(--border);border-radius:10px;overflow:hidden}
+.lang-opt{padding:6px 14px;font-family:'Clash Display',sans-serif;font-weight:600;font-size:12px;cursor:pointer;color:var(--muted);transition:all .2s;border:none;background:transparent}
+.lang-opt.active{background:var(--accent);color:white;border-radius:8px}
+
+@keyframes fadeDown{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+@keyframes popIn{0%{transform:scale(.5);opacity:0}80%{transform:scale(1.1)}100%{transform:scale(1);opacity:1}}
+</style>
+</head>
+<body>
+
+<!-- SPLASH -->
+<div id="splash">
+  <div class="splash-logo">🌅</div>
+  <div class="splash-title">Rise<span>Up</span></div>
+  <div class="splash-sub">Your Daily Growth Companion</div>
+  <div class="splash-bar"><div class="splash-bar-fill"></div></div>
+</div>
+
+<!-- ONBOARD -->
+<div id="onboard">
+  <div class="ob-logo">🌅</div>
+  <div class="ob-title">Welcome to <span>RiseUp</span></div>
+  <div class="ob-sub" id="obSub">Your personal daily growth app. Let's start by knowing your name!</div>
+  <input class="ob-input" id="nameInput" type="text" placeholder="Enter your name..." maxlength="20" autocomplete="off">
+  <button class="ob-btn" onclick="finishOnboard()" id="obBtn">Let's Rise Up 🚀</button>
+</div>
+
+<!-- HOME -->
+<div class="page" id="page-home">
+  <div class="container">
+    <div class="hero">
+      <div class="hero-top">
+        <div>
+          <div class="hero-greeting" id="heroGreeting">Good Morning! 👋</div>
+          <div class="hero-date" id="heroDate"></div>
+        </div>
+        <div class="hero-btns">
+          <div class="icon-btn" onclick="toggleDark()" id="darkBtn">🌙</div>
+          <div class="icon-btn" onclick="toggleLang()" id="langBtn">🇮🇳</div>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="hero-stat-num" id="hsTotal">0</div><div class="hero-stat-label" id="lHabits">Habits</div></div>
+        <div class="hero-stat"><div class="hero-stat-num" id="hsDone">0</div><div class="hero-stat-label" id="lDone">Done</div></div>
+        <div class="hero-stat"><div class="hero-stat-num" id="hsStreak">0</div><div class="hero-stat-label">🔥 Streak</div></div>
+      </div>
+    </div>
+
+    <!-- Quote -->
+    <div class="quote-card" onclick="newQuote()">
+      <div class="quote-text" id="quoteText">Loading your daily motivation...</div>
+      <div class="quote-author" id="quoteAuthor">— RiseUp</div>
+      <div class="quote-tap" id="lTapQuote">Tap for new quote ↻</div>
+    </div>
+
+    <!-- Progress -->
+    <div class="prog-card">
+      <div style="display:flex;justify-content:space-between;margin-bottom:10px;align-items:center">
+        <div style="font-family:'Clash Display',sans-serif;font-weight:700;font-size:14px" id="lTodayProg">Today's Progress</div>
+        <div style="font-family:'Clash Display',sans-serif;font-weight:800;font-size:18px;color:var(--accent)" id="homePct">0%</div>
+      </div>
+      <div class="bar-track"><div class="bar-fill" id="homeBar" style="width:0%"></div></div>
+    </div>
+
+    <!-- Share Progress -->
+    <div class="share-card">
+      <div class="share-preview">
+        <div class="share-preview-title" id="shareTitle">🌅 My Progress Today</div>
+        <div class="share-preview-sub" id="shareSubText">via RiseUp App</div>
+        <div class="share-stats-row">
+          <div class="share-stat"><div class="share-stat-n" id="shareHabitStat">0/0</div><div class="share-stat-l" id="lShareHabits">Habits</div></div>
+          <div class="share-stat"><div class="share-stat-n" id="shareWaterStat">0</div><div class="share-stat-l" id="lShareWater">Water 💧</div></div>
+          <div class="share-stat"><div class="share-stat-n" id="shareStepsStat">0</div><div class="share-stat-l" id="lShareSteps">Steps 👟</div></div>
+          <div class="share-stat"><div class="share-stat-n" id="sharePomoStat">0</div><div class="share-stat-l" id="lShareFocus">Focus 🍅</div></div>
+        </div>
+      </div>
+      <div class="share-btn-row">
+        <button class="share-btn whatsapp" onclick="shareWhatsApp()">📱 <span id="lShareWA">WhatsApp</span></button>
+        <button class="share-btn copy" onclick="shareText()">📋 <span id="lCopy">Copy</span></button>
+        <button class="share-btn image" onclick="shareImage()">🖼️ <span id="lImage">Save</span></button>
+      </div>
+    </div>
+
+    <!-- Water -->
+    <div class="sec-hdr">
+      <div class="sec-title" id="lHydration">💧 Hydration</div>
+      <button class="sec-link" onclick="showPage('water',document.querySelectorAll('.nav-btn')[2])" id="lTrack">Track →</button>
+    </div>
+    <div style="background:var(--bl);border:1.5px solid rgba(96,165,250,.15);border-radius:16px;padding:14px 16px;margin-bottom:16px;display:flex;align-items:center;gap:12px;box-shadow:var(--sh)">
+      <div style="font-size:30px">💧</div>
+      <div style="flex:1">
+        <div style="font-family:'Clash Display',sans-serif;font-weight:700;font-size:18px;color:var(--blue)" id="homeWaterTxt">0 / 8</div>
+        <div style="height:6px;background:rgba(96,165,250,.15);border-radius:100px;margin-top:8px;overflow:hidden"><div id="homeWaterBar" style="height:100%;background:var(--blue);border-radius:100px;width:0%;transition:width .8s"></div></div>
+      </div>
+      <button onclick="quickAddWater()" style="background:var(--blue);border:none;border-radius:12px;padding:10px 12px;color:white;font-family:'Clash Display',sans-serif;font-weight:600;font-size:13px;cursor:pointer">+💧</button>
+    </div>
+
+    <!-- Habits quick -->
+    <div class="sec-hdr">
+      <div class="sec-title" id="lHabitsToday">✅ Habits</div>
+      <button class="sec-link" onclick="showPage('habits',document.querySelectorAll('.nav-btn')[1])" id="lAllHabits">All →</button>
+    </div>
+    <div class="habits-list" id="homeHabitsList">
+      <div class="empty show" id="homeHabEmpty"><div class="empty-icon">🌱</div><span id="lNoHabits">No habits yet!</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- HABITS -->
+<div class="page" id="page-habits">
+  <div class="container">
+    <div style="margin-bottom:18px;animation:fadeDown .5s ease">
+      <div style="font-family:'Clash Display',sans-serif;font-weight:700;font-size:26px" id="lMyHabits">My Habits ✅</div>
+      <div style="font-size:13px;color:var(--muted);margin-top:3px" id="lHabitSub">Build your daily routine, one habit at a time</div>
+    </div>
+    <div class="prog-card">
+      <div style="display:flex;justify-content:space-between;margin-bottom:10px;align-items:center">
+        <div style="font-family:'Clash Display',sans-serif;font-weight:700;font-size:14px" id="lTodayProg2">Today's Progress</div>
+        <div style="font-family:'Clash Display',sans-serif;font-weight:800;font-size:18px;color:var(--accent)" id="hPct">0%</div>
+      </div>
+      <div class="bar-track"><div class="bar-fill" id="hBar" style="width:0%"></div></div>
+    </div>
+    <div class="habits-list" id="habitsList">
+      <div class="empty show" id="habEmpty"><div class="empty-icon">🌱</div><span id="lAddFirst">Add your first habit below!</span></div>
+    </div>
+    <div class="add-panel">
+      <div class="add-title" id="lAddHabit">+ Add New Habit</div>
+      <div class="input-row">
+        <div class="emoji-btn" id="hEmojiBtn" onclick="toggleGrid('hEmojiGrid')">🏃</div>
+        <input class="text-input" id="hInput" type="text" maxlength="30">
+      </div>
+      <div class="emoji-grid" id="hEmojiGrid">
+        <div class="eg-opt" onclick="se('h','🏃')">🏃</div><div class="eg-opt" onclick="se('h','💧')">💧</div>
+        <div class="eg-opt" onclick="se('h','📚')">📚</div><div class="eg-opt" onclick="se('h','🧘')">🧘</div>
+        <div class="eg-opt" onclick="se('h','💪')">💪</div><div class="eg-opt" onclick="se('h','🥗')">🥗</div>
+        <div class="eg-opt" onclick="se('h','😴')">😴</div><div class="eg-opt" onclick="se('h','🎯')">🎯</div>
+        <div class="eg-opt" onclick="se('h','✍️')">✍️</div><div class="eg-opt" onclick="se('h','🎵')">🎵</div>
+        <div class="eg-opt" onclick="se('h','🌿')">🌿</div><div class="eg-opt" onclick="se('h','☕')">☕</div>
+        <div class="eg-opt" onclick="se('h','🚴')">🚴</div><div class="eg-opt" onclick="se('h','🏊')">🏊</div>
+        <div class="eg-opt" onclick="se('h','🍎')">🍎</div><div class="eg-opt" onclick="se('h','🧠')">🧠</div>
+        <div class="eg-opt" onclick="se('h','📝')">📝</div><div class="eg-opt" onclick="se('h','🌅')">🌅</div>
+      </div>
+      <div class="color-row" id="hColorRow">
+        <div class="cdot sel" style="background:#2d6a4f" data-c="#2d6a4f" onclick="sc('h',this)"></div>
+        <div class="cdot" style="background:#e76f51" data-c="#e76f51" onclick="sc('h',this)"></div>
+        <div class="cdot" style="background:#2563eb" data-c="#2563eb" onclick="sc('h',this)"></div>
+        <div class="cdot" style="background:#7c3aed" data-c="#7c3aed" onclick="sc('h',this)"></div>
+        <div class="cdot" style="background:#d97706" data-c="#d97706" onclick="sc('h',this)"></div>
+        <div class="cdot" style="background:#db2777" data-c="#db2777" onclick="sc('h',this)"></div>
+      </div>
+      <button class="primary-btn" onclick="addHabit()" id="lAddHabitBtn">Add Habit</button>
+    </div>
+  </div>
+</div>
+
+<!-- WATER -->
+<div class="page" id="page-water">
+  <div class="container">
+    <div style="margin-bottom:18px;animation:fadeDown .5s ease">
+      <div style="font-family:'Clash Display',sans-serif;font-weight:700;font-size:26px" id="lWaterTracker">Water Tracker 💧</div>
+      <div style="font-size:13px;color:var(--muted);margin-top:3px" id="lWaterSub">Stay hydrated, stay sharp</div>
+    </div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px">
+        <div>
+          <div style="font-family:'Clash Display',sans-serif;font-weight:700;font-size:16px" id="lTodayIntake">Today's Intake</div>
+          <div style="font-size:12px;color:var(--blue);margin-top:2px" id="waterMsg">Keep going! 💪</div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-family:'Clash Display',sans-serif;font-weight:800;font-size:28px;color:var(--blue)" id="waterCountTxt">0</div>
+          <div style="font-size:11px;color:var(--muted2)">/ <span id="wGoalShow">8</span></div>
+          <button onclick="openModal('waterGoalModalEl')" style="background:var(--bl);border:none;border-radius:8px;padding:3px 10px;color:var(--blue);font-family:'Clash Display',sans-serif;font-weight:600;font-size:10px;cursor:pointer;margin-top:4px" id="lEditGoal">✏️ Edit Goal</button>
+        </div>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:14px" id="waterGlasses"></div>
+      <div style="background:rgba(96,165,250,.12);border-radius:100px;height:10px;overflow:hidden;margin-bottom:14px">
+        <div id="waterProgBar" style="height:100%;background:linear-gradient(90deg,var(--blue),#60a5fa);border-radius:100px;width:0%;transition:width .8s cubic-bezier(.34,1.56,.64,1)"></div>
+      </div>
+      <div style="display:flex;gap:10px">
+        <button class="water-btn add" onclick="addWater()" id="lAddGlass">+ Add Glass 💧</button>
+        <button class="water-btn remove" onclick="removeWater()" id="lRemove">− Remove</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOCUS -->
+<div class="page" id="page-focus">
+  <div class="container">
+    <div style="margin-bottom:18px;animation:fadeDown .5s ease">
+      <div style="font-family:'Clash Display',sans-serif;font-weight:700;font-size:26px" id="lFocusFitness">Focus & Fitness 🎯</div>
+      <div style="font-size:13px;color:var(--muted);margin-top:3px" id="lFocusSub">Deep work sessions & step tracking</div>
+    </div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+        <div style="font-family:'Clash Display',sans-serif;font-weight:700;font-size:16px" id="lPomoTimer">🍅 Pomodoro Timer</div>
+        <button onclick="openPomoEdit()" style="background:var(--a2l);border:none;border-radius:10px;padding:6px 12px;color:var(--accent2);font-family:'Clash Display',sans-serif;font-weight:600;font-size:12px;cursor:pointer" id="lEditTiming">✏️ Edit</button>
+      </div>
+      <div style="display:flex;gap:8px;margin-bottom:16px;justify-content:center">
+        <button class="pomo-mode-btn active" onclick="setPomoMode('focus',this)" id="lFocusMode">Focus</button>
+        <button class="pomo-mode-btn" onclick="setPomoMode('short',this)" id="lShortBreak">Short Break</button>
+        <button class="pomo-mode-btn" onclick="setPomoMode('long',this)" id="lLongBreak">Long Break</button>
+      </div>
+      <div class="pomo-ring" id="pomoRing">
+        <div style="position:relative;z-index:1;text-align:center">
+          <div class="pomo-time" id="pomoTime">25:00</div>
+          <div class="pomo-label" id="pomoLabel">FOCUS TIME</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:12px;justify-content:center">
+        <button class="pomo-btn secondary" onclick="resetPomo()">↺</button>
+        <button class="pomo-btn main" id="pomoPlayBtn" onclick="togglePomo()">▶</button>
+        <button class="pomo-btn secondary" onclick="skipPomo()">⏭</button>
+      </div>
+      <div style="font-size:12px;color:var(--muted2);margin-top:14px;text-align:center"><span id="lSessionsToday">Sessions today:</span> <span style="color:var(--accent2);font-weight:700" id="pomoSessionsTxt">0</span> 🍅</div>
+    </div>
+    <div class="card" style="animation-delay:.1s">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px">
+        <div>
+          <div style="font-family:'Clash Display',sans-serif;font-weight:700;font-size:16px" id="lStepCounter">Step Counter 👟</div>
+          <div style="font-size:12px;color:var(--muted2);margin-top:2px"><span id="lGoal">Goal:</span> <span id="stepsGoalLbl">8,000</span></div>
+        </div>
+        <div style="font-family:'Clash Display',sans-serif;font-weight:800;font-size:30px;color:var(--purple)" id="stepsTxt">0</div>
+      </div>
+      <div class="steps-bar-bg" style="margin-bottom:6px"><div class="steps-bar-fill" id="stepsBar" style="width:0%"></div></div>
+      <div style="font-size:11px;color:var(--muted2);text-align:right;margin-bottom:14px" id="stepsPct">0%</div>
+      <div style="display:flex;gap:8px;margin-bottom:10px">
+        <button class="steps-btn purple" onclick="addSteps(1000)">+1,000</button>
+        <button class="steps-btn light" onclick="addSteps(500)">+500</button>
+        <button class="steps-btn light" style="flex:.6" onclick="toggleStepsCustom()" id="lCustom">Custom</button>
+      </div>
+      <div id="stepsCustomRow" style="display:none;gap:8px;margin-bottom:10px">
+        <input type="number" id="stepsCustomInput" min="0" max="99999" class="text-input" style="flex:1">
+        <button class="steps-btn purple" style="flex:0;padding:11px 14px" onclick="addCustomSteps()" id="lAdd">Add</button>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="steps-btn light" style="flex:1" onclick="resetSteps()" id="lReset">Reset</button>
+        <select id="stepsGoalSel" onchange="changeStepsGoal()" style="flex:1;padding:11px 12px;border-radius:12px;border:1.5px solid var(--border);background:var(--bg);font-family:'Satoshi',sans-serif;font-size:12px;color:var(--text);outline:none;cursor:pointer">
+          <option value="5000">5,000</option>
+          <option value="8000" selected>8,000</option>
+          <option value="10000">10,000</option>
+          <option value="15000">15,000</option>
+        </select>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MORE -->
+<div class="page" id="page-more">
+  <div class="container">
+    <div class="sub-tabs">
+      <button class="sub-tab active" onclick="showSub('schedule',this)" id="lTabSchedule">🗓️ Schedule</button>
+      <button class="sub-tab" onclick="showSub('diary',this)" id="lTabDiary">📖 Diary</button>
+      <button class="sub-tab" onclick="showSub('badges',this)" id="lTabBadges">🏆 Badges</button>
+      <button class="sub-tab" onclick="showSub('stats',this)" id="lTabStats">📊 Stats</button>
+      <button class="sub-tab" onclick="showSub('profile',this)" id="lTabProfile">👤 Profile</button>
+    </div>
+
+    <!-- SCHEDULE -->
+    <div id="sub-schedule">
+      <div style="background:var(--text);border-radius:22px;padding:18px;margin-bottom:16px;display:flex;align-items:center;gap:14px;box-shadow:var(--shlg)">
+        <div style="font-family:'Clash Display',sans-serif;font-weight:700;font-size:38px;color:white;flex-shrink:0;letter-spacing:-1px" id="clockFace">--:--</div>
+        <div style="flex:1">
+          <div style="font-size:13px;color:rgba(255,255,255,.5);margin-bottom:3px" id="clockDay"></div>
+          <div style="font-size:13px;color:white;font-weight:500" id="clockNext">No upcoming tasks</div>
+        </div>
+      </div>
+      <div class="notif-banner" id="notifBanner" style="display:none">
+        <div style="font-size:18px">🔔</div>
+        <div style="flex:1;font-size:12px" id="lNotifText">Enable notifications for on-time reminders.</div>
+        <button onclick="reqNotif()" style="background:var(--accent);border:none;border-radius:8px;color:white;font-family:'Clash Display',sans-serif;font-weight:600;font-size:12px;padding:7px 14px;cursor:pointer;flex-shrink:0" id="lEnable">Enable</button>
+      </div>
+      <div class="sec-hdr"><div class="sec-title" id="lMyRoutine">📌 My Routine</div></div>
+      <div class="time-list" id="timeList">
+        <div class="empty show" id="timeEmpty"><div class="empty-icon">📅</div><span id="lNoSchedule">No schedule yet — add your own timings!</span></div>
+      </div>
+      <div class="add-panel">
+        <div class="add-title" id="lAddRoutine">➕ Add Routine</div>
+        <div class="input-row">
+          <div class="emoji-btn" id="tEmojiBtn" onclick="toggleGrid('tEmojiGrid')">⏰</div>
+          <input class="text-input" id="tInput" type="text" maxlength="30">
+        </div>
+        <div class="emoji-grid" id="tEmojiGrid">
+          <div class="eg-opt" onclick="se('t','⏰')">⏰</div><div class="eg-opt" onclick="se('t','🏃')">🏃</div>
+          <div class="eg-opt" onclick="se('t','☕')">☕</div><div class="eg-opt" onclick="se('t','📚')">📚</div>
+          <div class="eg-opt" onclick="se('t','🍽️')">🍽️</div><div class="eg-opt" onclick="se('t','💼')">💼</div>
+          <div class="eg-opt" onclick="se('t','🧘')">🧘</div><div class="eg-opt" onclick="se('t','😴')">😴</div>
+          <div class="eg-opt" onclick="se('t','💊')">💊</div><div class="eg-opt" onclick="se('t','🎮')">🎮</div>
+          <div class="eg-opt" onclick="se('t','🛁')">🛁</div><div class="eg-opt" onclick="se('t','🚶')">🚶</div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px">
+          <div><div class="small-label" id="lStartTime">Start Time</div><input class="text-input" id="tTimeInput" type="time" style="margin-top:6px"></div>
+          <div><div class="small-label" id="lColor">Color</div><div class="color-row" style="margin:10px 0 0" id="tColorRow">
+            <div class="cdot sel" style="background:#2d6a4f" data-c="#2d6a4f" onclick="sc('t',this)"></div>
+            <div class="cdot" style="background:#2563eb" data-c="#2563eb" onclick="sc('t',this)"></div>
+            <div class="cdot" style="background:#e76f51" data-c="#e76f51" onclick="sc('t',this)"></div>
+            <div class="cdot" style="background:#7c3aed" data-c="#7c3aed" onclick="sc('t',this)"></div>
+            <div class="cdot" style="background:#d97706" data-c="#d97706" onclick="sc('t',this)"></div>
+          </div></div>
+        </div>
+        <div class="small-label" id="lRepeatDays">Repeat Days</div>
+        <div class="days-row" id="daysRow" style="margin-top:8px">
+          <div class="day-chip sel" data-d="Mon" onclick="toggleDay(this)">Mon</div>
+          <div class="day-chip sel" data-d="Tue" onclick="toggleDay(this)">Tue</div>
+          <div class="day-chip sel" data-d="Wed" onclick="toggleDay(this)">Wed</div>
+          <div class="day-chip sel" data-d="Thu" onclick="toggleDay(this)">Thu</div>
+          <div class="day-chip sel" data-d="Fri" onclick="toggleDay(this)">Fri</div>
+          <div class="day-chip" data-d="Sat" onclick="toggleDay(this)">Sat</div>
+          <div class="day-chip" data-d="Sun" onclick="toggleDay(this)">Sun</div>
+        </div>
+        <div class="toggle-row" style="margin-top:14px">
+          <div class="toggle-label" id="lEnableNotif">🔔 Enable Notification</div>
+          <div class="toggle on" id="notifToggle" onclick="this.classList.toggle('on')"></div>
+        </div>
+        <button class="primary-btn" onclick="addTimeItem()" id="lAddScheduleBtn">+ Add to Schedule</button>
+      </div>
+    </div>
+
+    <!-- DIARY -->
+    <div id="sub-diary" style="display:none">
+      <div style="background:var(--card);border:1.5px solid var(--border);border-radius:18px;padding:14px 16px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;box-shadow:var(--sh)">
+        <button style="width:34px;height:34px;background:var(--bg);border:1.5px solid var(--border);border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;color:var(--text)" onclick="changeDiary(-1)">‹</button>
+        <div style="text-align:center">
+          <div style="font-family:'Clash Display',sans-serif;font-weight:700;font-size:16px" id="diaryDateTxt"></div>
+          <div style="font-size:11px;color:var(--muted2);margin-top:2px" id="diaryYearTxt"></div>
+        </div>
+        <button id="diaryNextBtn" style="width:34px;height:34px;background:var(--bg);border:1.5px solid var(--border);border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;color:var(--text)" onclick="changeDiary(1)">›</button>
+      </div>
+      <div class="card" style="animation-delay:.05s">
+        <div class="small-label" style="margin-bottom:10px" id="lHowWasDay">How was your day?</div>
+        <div style="display:flex;gap:8px;justify-content:center">
+          <div class="mood-opt" data-m="😄" onclick="selMood(this)">😄</div>
+          <div class="mood-opt" data-m="😊" onclick="selMood(this)">😊</div>
+          <div class="mood-opt" data-m="😐" onclick="selMood(this)">😐</div>
+          <div class="mood-opt" data-m="😔" onclick="selMood(this)">😔</div>
+          <div class="mood-opt" data-m="😤" onclick="selMood(this)">😤</div>
+        </div>
+      </div>
+      <div class="card" style="animation-delay:.1s">
+        <div style="font-family:'Clash Display',sans-serif;font-weight:600;font-size:15px;margin-bottom:12px" id="lWriteEntry">✍️ Write Your Entry</div>
+        <textarea class="diary-ta" id="diaryTa" maxlength="2000" oninput="document.getElementById('dCC').textContent=this.value.length"></textarea>
+        <div style="text-align:right;font-size:11px;color:var(--muted2);margin-top:6px"><span id="dCC">0</span> / 2000</div>
+      </div>
+      <button class="primary-btn" onclick="saveDiary()" style="margin-bottom:18px" id="lSaveEntry">💾 Save Entry</button>
+      <div class="sec-hdr"><div class="sec-title" id="lPastEntries">📚 Past Entries</div></div>
+      <div id="entryList">
+        <div class="empty show" id="entriesEmpty"><div class="empty-icon">📖</div><span id="lNoEntries">No entries yet.</span></div>
+      </div>
+    </div>
+
+    <!-- BADGES -->
+    <div id="sub-badges" style="display:none">
+      <div class="card" style="text-align:center;padding:20px;margin-bottom:16px">
+        <div style="font-size:36px;margin-bottom:8px">🏆</div>
+        <div style="font-family:'Clash Display',sans-serif;font-weight:700;font-size:18px;margin-bottom:4px" id="lAchievements">Achievements</div>
+        <div style="font-size:13px;color:var(--muted)" id="lEarnBadges">Complete goals to earn badges!</div>
+        <div style="font-family:'Clash Display',sans-serif;font-weight:800;font-size:32px;color:var(--amber);margin-top:12px" id="badgeCountTxt">0</div>
+        <div style="font-size:12px;color:var(--muted2)" id="lBadgesEarned">badges earned</div>
+      </div>
+      <div class="badge-grid" id="badgeGrid"></div>
+    </div>
+
+    <!-- STATS -->
+    <div id="sub-stats" style="display:none">
+      <div style="font-family:'Clash Display',sans-serif;font-weight:700;font-size:20px;margin-bottom:16px" id="lWeeklyOverview">📊 Weekly Overview</div>
+      <div class="stats-grid">
+        <div class="stat-box"><div class="stat-box-num" style="color:var(--accent)" id="statHW">0</div><div class="stat-box-label" id="lHabitsWeek">Habits This Week</div></div>
+        <div class="stat-box"><div class="stat-box-num" style="color:var(--blue)" id="statWW">0</div><div class="stat-box-label" id="lWaterWeek">Glasses This Week</div></div>
+        <div class="stat-box"><div class="stat-box-num" style="color:var(--purple)" id="statSW">0</div><div class="stat-box-label" id="lStepsWeek">Steps This Week</div></div>
+        <div class="stat-box"><div class="stat-box-num" style="color:var(--accent2)" id="statPW">0</div><div class="stat-box-label" id="lFocusWeek">Focus Sessions</div></div>
+      </div>
+      <div class="card">
+        <div style="font-family:'Clash Display',sans-serif;font-weight:700;font-size:15px;margin-bottom:14px" id="lLast7Days">Habit Completions — Last 7 Days</div>
+        <div class="week-bar-row" id="weekBarRow"></div>
+      </div>
+      <div class="card" style="animation-delay:.1s">
+        <div style="font-family:'Clash Display',sans-serif;font-weight:700;font-size:15px;margin-bottom:14px" id="lBestStreaks">🔥 Best Streaks</div>
+        <div id="streakList"><div style="font-size:13px;color:var(--muted2)" id="lNoHabits2">No habits yet.</div></div>
+      </div>
+    </div>
+
+    <!-- PROFILE -->
+    <div id="sub-profile" style="display:none">
+      <div class="profile-hero">
+        <div class="profile-avatar">🌅</div>
+        <div class="profile-name" id="profileName">User</div>
+        <div class="profile-sub" id="profileSub">RiseUp Member</div>
+        <div class="profile-stat-row">
+          <div class="profile-stat"><div class="profile-stat-n" id="pSH">0</div><div class="profile-stat-l" id="lPHabits">Habits</div></div>
+          <div class="profile-stat"><div class="profile-stat-n" id="pSB">0</div><div class="profile-stat-l" id="lPBadges">Badges</div></div>
+          <div class="profile-stat"><div class="profile-stat-n" id="pSS">0</div><div class="profile-stat-l">🔥 Streak</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title" id="lSettings">⚙️ Settings</div>
+        <div class="settings-row">
+          <div class="settings-row-left">
+            <div class="settings-row-title" id="lDarkMode">🌙 Dark Mode</div>
+          </div>
+          <div class="toggle" id="darkModeToggle" onclick="toggleDark()"></div>
+        </div>
+        <div class="settings-row">
+          <div class="settings-row-left">
+            <div class="settings-row-title" id="lLanguage">🌍 Language</div>
+          </div>
+          <div class="lang-toggle">
+            <button class="lang-opt active" id="langEN" onclick="setLang('en')">EN</button>
+            <button class="lang-opt" id="langHI" onclick="setLang('hi')">हि</button>
+          </div>
+        </div>
+        <div class="settings-row">
+          <div class="settings-row-left">
+            <div class="settings-row-title" id="lChangeName">✏️ Change Name</div>
+          </div>
+          <button onclick="openModal('nameEditModal');document.getElementById('nameEditInput').value=userName" style="background:var(--al);border:none;border-radius:8px;padding:6px 14px;color:var(--accent);font-family:'Clash Display',sans-serif;font-weight:600;font-size:12px;cursor:pointer" id="lEdit">Edit</button>
+        </div>
+        <div class="settings-row">
+          <div class="settings-row-left">
+            <div class="settings-row-title" id="lSmartRemTitle">🔔 Smart Reminder</div>
+            <div class="settings-row-sub" id="lSmartRemSub">Remind if no habit by 8PM</div>
+          </div>
+          <div class="toggle on" id="smartReminderToggle" onclick="toggleSmartReminder()"></div>
+        </div>
+      </div>
+      <button onclick="resetAllData()" style="width:100%;padding:13px;background:rgba(220,38,38,.1);border:1.5px solid rgba(220,38,38,.2);border-radius:14px;color:var(--red);font-family:'Clash Display',sans-serif;font-weight:600;font-size:14px;cursor:pointer" id="lResetAll">🗑️ Reset All Data</button>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <button class="nav-btn active" onclick="showPage('home',this)"><span class="nav-icon">🏠</span><span id="lNavHome">Home</span></button>
+  <button class="nav-btn" onclick="showPage('habits',this)"><span class="nav-icon">✅</span><span id="lNavHabits">Habits</span></button>
+  <button class="nav-btn" onclick="showPage('water',this)"><span class="nav-icon">💧</span><span id="lNavWater">Water</span></button>
+  <button class="nav-btn" onclick="showPage('focus',this)"><span class="nav-icon">🎯</span><span id="lNavFocus">Focus</span></button>
+  <button class="nav-btn" onclick="showPage('more',this)"><span class="nav-icon">✨</span><span id="lNavMore">More</span></button>
+</nav>
+
+<!-- MODALS -->
+<div class="modal-overlay" id="editModal">
+  <div class="modal-box">
+    <div class="modal-title"><span id="lEditItem">✏️ Edit Item</span><div class="modal-close" onclick="closeModal('editModal')">×</div></div>
+    <div class="input-row"><div class="emoji-btn" id="editEmojiBtn" onclick="toggleGrid('editEmojiGrid')">⏰</div><input class="text-input" id="editName" type="text" maxlength="30"></div>
+    <div class="emoji-grid" id="editEmojiGrid">
+      <div class="eg-opt" onclick="se('edit','⏰')">⏰</div><div class="eg-opt" onclick="se('edit','🏃')">🏃</div>
+      <div class="eg-opt" onclick="se('edit','☕')">☕</div><div class="eg-opt" onclick="se('edit','📚')">📚</div>
+      <div class="eg-opt" onclick="se('edit','🍽️')">🍽️</div><div class="eg-opt" onclick="se('edit','💼')">💼</div>
+      <div class="eg-opt" onclick="se('edit','🧘')">🧘</div><div class="eg-opt" onclick="se('edit','😴')">😴</div>
+      <div class="eg-opt" onclick="se('edit','🏋️')">🏋️</div><div class="eg-opt" onclick="se('edit','🎯')">🎯</div>
+      <div class="eg-opt" onclick="se('edit','🌙')">🌙</div><div class="eg-opt" onclick="se('edit','🧹')">🧹</div>
+    </div>
+    <div style="margin-bottom:12px"><div class="small-label" id="lTimeLabel">Time</div><input class="text-input" id="editTime" type="time" style="margin-top:6px;width:100%"></div>
+    <div><div class="small-label" id="lColorLabel">Color</div><div class="color-row" style="margin-top:8px" id="editColorRow">
+      <div class="cdot sel" style="background:#2d6a4f" data-c="#2d6a4f" onclick="sc('edit',this)"></div>
+      <div class="cdot" style="background:#2563eb" data-c="#2563eb" onclick="sc('edit',this)"></div>
+      <div class="cdot" style="background:#e76f51" data-c="#e76f51" onclick="sc('edit',this)"></div>
+      <div class="cdot" style="background:#7c3aed" data-c="#7c3aed" onclick="sc('edit',this)"></div>
+      <div class="cdot" style="background:#d97706" data-c="#d97706" onclick="sc('edit',this)"></div>
+    </div></div>
+    <div style="margin-top:12px"><div class="small-label" id="lRepeatLabel">Repeat Days</div>
+    <div class="days-row" id="editDaysRow" style="margin-top:8px">
+      <div class="day-chip" data-d="Mon" onclick="toggleDay(this)">Mon</div><div class="day-chip" data-d="Tue" onclick="toggleDay(this)">Tue</div>
+      <div class="day-chip" data-d="Wed" onclick="toggleDay(this)">Wed</div><div class="day-chip" data-d="Thu" onclick="toggleDay(this)">Thu</div>
+      <div class="day-chip" data-d="Fri" onclick="toggleDay(this)">Fri</div><div class="day-chip" data-d="Sat" onclick="toggleDay(this)">Sat</div>
+      <div class="day-chip" data-d="Sun" onclick="toggleDay(this)">Sun</div>
+    </div></div>
+    <div class="toggle-row" style="margin-top:14px"><div class="toggle-label" id="lNotifLabel">🔔 Notification</div><div class="toggle on" id="editNotifToggle" onclick="this.classList.toggle('on')"></div></div>
+    <button class="primary-btn" onclick="saveEditModal()" id="lSaveChanges">💾 Save Changes</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="pomoEditModal">
+  <div class="modal-box">
+    <div class="modal-title"><span id="lEditTimerTitle">⏱️ Edit Timer Durations</span><div class="modal-close" onclick="closeModal('pomoEditModal')">×</div></div>
+    <div style="display:flex;flex-direction:column;gap:16px;margin-bottom:20px">
+      <div><div class="small-label" style="margin-bottom:10px" id="lFocusLabel">🍅 Focus Time (minutes)</div><div style="display:flex;align-items:center;gap:12px"><button onclick="adjPomo('focus',-5)" style="width:42px;height:42px;border-radius:10px;border:1.5px solid var(--border);background:var(--bg);font-size:20px;cursor:pointer;font-weight:700;color:var(--text)">−</button><div style="flex:1;text-align:center;font-family:'Clash Display',sans-serif;font-weight:800;font-size:28px;color:var(--accent2)" id="focusMins">25</div><button onclick="adjPomo('focus',5)" style="width:42px;height:42px;border-radius:10px;border:1.5px solid var(--border);background:var(--bg);font-size:20px;cursor:pointer;font-weight:700;color:var(--text)">+</button></div></div>
+      <div><div class="small-label" style="margin-bottom:10px" id="lShortLabel">🌿 Short Break (minutes)</div><div style="display:flex;align-items:center;gap:12px"><button onclick="adjPomo('short',-1)" style="width:42px;height:42px;border-radius:10px;border:1.5px solid var(--border);background:var(--bg);font-size:20px;cursor:pointer;font-weight:700;color:var(--text)">−</button><div style="flex:1;text-align:center;font-family:'Clash Display',sans-serif;font-weight:800;font-size:28px;color:var(--accent)" id="shortMins">5</div><button onclick="adjPomo('short',1)" style="width:42px;height:42px;border-radius:10px;border:1.5px solid var(--border);background:var(--bg);font-size:20px;cursor:pointer;font-weight:700;color:var(--text)">+</button></div></div>
+      <div><div class="small-label" style="margin-bottom:10px" id="lLongLabel">☕ Long Break (minutes)</div><div style="display:flex;align-items:center;gap:12px"><button onclick="adjPomo('long',-5)" style="width:42px;height:42px;border-radius:10px;border:1.5px solid var(--border);background:var(--bg);font-size:20px;cursor:pointer;font-weight:700;color:var(--text)">−</button><div style="flex:1;text-align:center;font-family:'Clash Display',sans-serif;font-weight:800;font-size:28px;color:var(--blue)" id="longMins">15</div><button onclick="adjPomo('long',5)" style="width:42px;height:42px;border-radius:10px;border:1.5px solid var(--border);background:var(--bg);font-size:20px;cursor:pointer;font-weight:700;color:var(--text)">+</button></div></div>
+    </div>
+    <button class="primary-btn" onclick="savePomoDurations()" id="lSaveApply">💾 Save & Apply</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="waterGoalModalEl">
+  <div class="modal-box" style="text-align:center">
+    <div class="modal-title" style="justify-content:center;position:relative"><span id="lSetWaterGoal">💧 Set Water Goal</span><div class="modal-close" style="position:absolute;right:0" onclick="closeModal('waterGoalModalEl')">×</div></div>
+    <div style="font-size:48px;margin-bottom:10px">💧</div>
+    <div style="font-size:13px;color:var(--muted);margin-bottom:20px" id="lHowManyGlasses">How many glasses per day?</div>
+    <div style="display:flex;align-items:center;gap:16px;justify-content:center;margin-bottom:20px">
+      <button onclick="adjWG(-1)" style="width:48px;height:48px;border-radius:14px;border:1.5px solid var(--border);background:var(--bg);font-size:22px;cursor:pointer;font-weight:700;color:var(--text)">−</button>
+      <div style="font-family:'Clash Display',sans-serif;font-weight:800;font-size:52px;color:var(--blue);min-width:80px" id="wgDisplay">8</div>
+      <button onclick="adjWG(1)" style="width:48px;height:48px;border-radius:14px;border:1.5px solid var(--border);background:var(--bg);font-size:22px;cursor:pointer;font-weight:700;color:var(--text)">+</button>
+    </div>
+    <button class="primary-btn" onclick="saveWaterGoal()" id="lSetGoal">💾 Set Goal</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="nameEditModal">
+  <div class="modal-box">
+    <div class="modal-title"><span id="lChangeNameTitle">✏️ Change Name</span><div class="modal-close" onclick="closeModal('nameEditModal')">×</div></div>
+    <input class="text-input" id="nameEditInput" type="text" maxlength="20" style="margin-bottom:14px">
+    <button class="primary-btn" onclick="saveName()" id="lSaveName">💾 Save</button>
+  </div>
+</div>
+
+<!-- ACHIEVE POPUP -->
+<div class="achieve-popup" id="achievePopup">
+  <span id="achieveIcon" style="font-size:28px;display:block;margin-bottom:4px">🏆</span>
+  <div style="font-family:'Clash Display',sans-serif;font-weight:700;font-size:14px;color:var(--amber)" id="achieveTitle">Badge Unlocked!</div>
+  <div style="font-size:12px;color:var(--muted);margin-top:2px" id="achieveDesc">You did it!</div>
+</div>
+
+<!-- INSTALL BAR -->
+<div id="installBar" style="display:none;position:fixed;top:0;left:0;right:0;z-index:999;background:var(--card);border-bottom:1px solid var(--border);padding:12px 16px;align-items:center;gap:12px;max-width:430px;margin:0 auto;box-shadow:var(--shlg)">
+  <div style="width:40px;height:40px;background:var(--accent);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0">🌅</div>
+  <div style="flex:1"><div style="font-family:'Clash Display',sans-serif;font-weight:700;font-size:13px" id="lInstallTitle">Install RiseUp</div><div style="font-size:11px;color:var(--muted2);margin-top:1px" id="lInstallSub">Add to home screen!</div></div>
+  <button onclick="installApp()" style="background:var(--accent);border:none;border-radius:10px;color:white;font-family:'Clash Display',sans-serif;font-weight:600;font-size:12px;padding:8px 14px;cursor:pointer;flex-shrink:0" id="lInstall">Install</button>
+  <button onclick="document.getElementById('installBar').style.display='none'" style="background:none;border:none;color:var(--muted2);font-size:20px;cursor:pointer;padding:4px;flex-shrink:0">×</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ===== TRANSLATIONS =====
+const T={
+  en:{
+    greetMorn:'Good Morning',greetAfter:'Good Afternoon',greetEve:'Good Evening',
+    habits:'Habits',done:'Done',tapQuote:'Tap for new quote ↻',todayProg:"Today's Progress",
+    hydration:'💧 Hydration',track:'Track →',allHabits:'All →',
+    myHabits:'My Habits ✅',habitSub:'Build your daily routine, one habit at a time',
+    addHabit:'+ Add New Habit',habitPlaceholder:'e.g. Morning workout...',addHabitBtn:'Add Habit',
+    waterTracker:'Water Tracker 💧',waterSub:'Stay hydrated, stay sharp',todayIntake:"Today's Intake",
+    editGoal:'✏️ Edit Goal',addGlass:'+ Add Glass 💧',remove:'− Remove',
+    focusFitness:'Focus & Fitness 🎯',focusSub:'Deep work sessions & step tracking',
+    pomoTimer:'🍅 Pomodoro Timer',editTiming:'✏️ Edit',focusMode:'Focus',shortBreak:'Short Break',longBreak:'Long Break',
+    sessionToday:'Sessions today:',stepCounter:'Step Counter 👟',goal:'Goal:',custom:'Custom',add:'Add',reset:'Reset',
+    schedule:'🗓️ Schedule',diary:'📖 Diary',badges:'🏆 Badges',stats:'📊 Stats',profile:'👤 Profile',
+    myRoutine:'📌 My Routine',noSchedule:'No schedule yet — add your own timings!',
+    addRoutine:'➕ Add Routine',activityPlaceholder:'Activity name...',startTime:'Start Time',color:'Color',
+    repeatDays:'Repeat Days',enableNotif:'🔔 Enable Notification',addScheduleBtn:'+ Add to Schedule',
+    notifText:'Enable notifications for on-time reminders.',enable:'Enable',
+    howWasDay:'How was your day?',writeEntry:'✍️ Write Your Entry',diaryPlaceholder:'What happened today? What are you grateful for?',
+    saveEntry:'💾 Save Entry',pastEntries:'📚 Past Entries',noEntries:'No entries yet.',
+    achievements:'Achievements',earnBadges:'Complete goals to earn badges!',badgesEarned:'badges earned',
+    weeklyOverview:'📊 Weekly Overview',habitsWeek:'Habits This Week',waterWeek:'Glasses This Week',
+    stepsWeek:'Steps This Week',focusWeek:'Focus Sessions',last7:'Habit Completions — Last 7 Days',bestStreaks:'🔥 Best Streaks',
+    settings:'⚙️ Settings',darkMode:'🌙 Dark Mode',language:'🌍 Language',changeName:'✏️ Change Name',
+    smartRemTitle:'🔔 Smart Reminder',smartRemSub:'Remind if no habit by 8PM',edit:'Edit',resetAll:'🗑️ Reset All Data',
+    navHome:'Home',navHabits:'Habits',navWater:'Water',navFocus:'Focus',navMore:'More',
+    editItem:'✏️ Edit Item',timeLabel:'Time',colorLabel:'Color',repeatLabel:'Repeat Days',notifLabel:'🔔 Notification',saveChanges:'💾 Save Changes',
+    editTimerTitle:'⏱️ Edit Timer Durations',focusLabel:'🍅 Focus Time (minutes)',shortLabel:'🌿 Short Break (minutes)',longLabel:'☕ Long Break (minutes)',saveApply:'💾 Save & Apply',
+    setWaterGoal:'💧 Set Water Goal',howManyGlasses:'How many glasses per day?',setGoal:'💾 Set Goal',
+    changeNameTitle:'✏️ Change Name',saveName:'💾 Save',installTitle:'Install RiseUp',installSub:'Add to home screen!',install:'Install',
+    noHabits:'No habits yet!',addFirst:'Add your first habit below!',
+    shareHabits:'Habits',shareWater:'Water 💧',shareSteps:'Steps 👟',shareFocus:'Focus 🍅',
+    shareWA:'WhatsApp',copy:'Copy',image:'Save',
+    toastHabitDone:'done!',toastAdded:'added!',toastDeleted:'deleted',toastWater:'Glass added!',
+    toastWaterGoal:'Water goal reached!',toastSteps:'steps added!',toastCopied:'Progress copied!',
+    toastSaved:'Entry saved! ✨',toastNameUpdated:'Name updated!',confirmReset:'Reset ALL data? Cannot be undone!'
+  },
+  hi:{
+    greetMorn:'सुप्रभात',greetAfter:'शुभ दोपहर',greetEve:'शुभ संध्या',
+    habits:'आदतें',done:'पूर्ण',tapQuote:'नया कोट के लिए टैप करें ↻',todayProg:'आज की प्रगति',
+    hydration:'💧 पानी',track:'देखें →',allHabits:'सभी →',
+    myHabits:'मेरी आदतें ✅',habitSub:'रोज़ एक कदम बेहतर बनें',
+    addHabit:'+ नई आदत जोड़ें',habitPlaceholder:'जैसे: सुबह व्यायाम...',addHabitBtn:'आदत जोड़ें',
+    waterTracker:'पानी ट्रैकर 💧',waterSub:'हाइड्रेटेड रहें, तेज़ रहें',todayIntake:'आज का सेवन',
+    editGoal:'✏️ लक्ष्य बदलें',addGlass:'+ गिलास जोड़ें 💧',remove:'− हटाएं',
+    focusFitness:'फोकस और फिटनेस 🎯',focusSub:'गहरा काम और कदम ट्रैकिंग',
+    pomoTimer:'🍅 पोमोदोरो टाइमर',editTiming:'✏️ बदलें',focusMode:'फोकस',shortBreak:'छोटा ब्रेक',longBreak:'लंबा ब्रेक',
+    sessionToday:'आज के सत्र:',stepCounter:'कदम काउंटर 👟',goal:'लक्ष्य:',custom:'कस्टम',add:'जोड़ें',reset:'रीसेट',
+    schedule:'🗓️ शेड्यूल',diary:'📖 डायरी',badges:'🏆 बैज',stats:'📊 आंकड़े',profile:'👤 प्रोफाइल',
+    myRoutine:'📌 मेरी दिनचर्या',noSchedule:'अभी कोई शेड्यूल नहीं — अपनी टाइमिंग जोड़ें!',
+    addRoutine:'➕ दिनचर्या जोड़ें',activityPlaceholder:'गतिविधि का नाम...',startTime:'शुरू का समय',color:'रंग',
+    repeatDays:'दिन चुनें',enableNotif:'🔔 नोटिफिकेशन चालू करें',addScheduleBtn:'+ शेड्यूल में जोड़ें',
+    notifText:'समय पर रिमाइंडर के लिए नोटिफिकेशन चालू करें।',enable:'चालू करें',
+    howWasDay:'आज कैसा रहा?',writeEntry:'✍️ अपनी एंट्री लिखें',diaryPlaceholder:'आज क्या हुआ? किस चीज़ के लिए आभारी हैं?',
+    saveEntry:'💾 एंट्री सेव करें',pastEntries:'📚 पुरानी एंट्रियां',noEntries:'अभी कोई एंट्री नहीं।',
+    achievements:'उपलब्धियां',earnBadges:'लक्ष्य पूरे करके बैज कमाएं!',badgesEarned:'बैज कमाए',
+    weeklyOverview:'📊 साप्ताहिक अवलोकन',habitsWeek:'इस हफ्ते आदतें',waterWeek:'इस हफ्ते गिलास',
+    stepsWeek:'इस हफ्ते कदम',focusWeek:'फोकस सत्र',last7:'आदत पूर्णता — पिछले 7 दिन',bestStreaks:'🔥 सर्वश्रेष्ठ स्ट्रीक',
+    settings:'⚙️ सेटिंग्स',darkMode:'🌙 डार्क मोड',language:'🌍 भाषा',changeName:'✏️ नाम बदलें',
+    smartRemTitle:'🔔 स्मार्ट रिमाइंडर',smartRemSub:'रात 8 बजे तक आदत न हो तो याद दिलाएं',edit:'बदलें',resetAll:'🗑️ सारा डेटा हटाएं',
+    navHome:'होम',navHabits:'आदतें',navWater:'पानी',navFocus:'फोकस',navMore:'और',
+    editItem:'✏️ बदलें',timeLabel:'समय',colorLabel:'रंग',repeatLabel:'दिन',notifLabel:'🔔 नोटिफिकेशन',saveChanges:'💾 बदलाव सेव करें',
+    editTimerTitle:'⏱️ टाइमर बदलें',focusLabel:'🍅 फोकस समय (मिनट)',shortLabel:'🌿 छोटा ब्रेक (मिनट)',longLabel:'☕ लंबा ब्रेक (मिनट)',saveApply:'💾 सेव करें',
+    setWaterGoal:'💧 पानी का लक्ष्य',howManyGlasses:'रोज़ कितने गिलास?',setGoal:'💾 लक्ष्य सेट करें',
+    changeNameTitle:'✏️ नाम बदलें',saveName:'💾 सेव',installTitle:'RiseUp इंस्टॉल करें',installSub:'होम स्क्रीन पर जोड़ें!',install:'इंस्टॉल',
+    noHabits:'अभी कोई आदत नहीं!',addFirst:'नीचे अपनी पहली आदत जोड़ें!',
+    shareHabits:'आदतें',shareWater:'पानी 💧',shareSteps:'कदम 👟',shareFocus:'फोकस 🍅',
+    shareWA:'व्हाट्सएप',copy:'कॉपी',image:'सेव',
+    toastHabitDone:'पूरा हुआ!',toastAdded:'जोड़ा गया!',toastDeleted:'हटाया गया',toastWater:'गिलास जोड़ा!',
+    toastWaterGoal:'पानी का लक्ष्य पूरा!',toastSteps:'कदम जोड़े!',toastCopied:'कॉपी हो गया!',
+    toastSaved:'एंट्री सेव हुई! ✨',toastNameUpdated:'नाम बदल गया!',confirmReset:'सारा डेटा हटाएं? वापस नहीं होगा!'
+  }
+};
+
+// ===== STATE =====
+let habits=JSON.parse(localStorage.getItem('ru4_h')||'[]');
+let timeItems=JSON.parse(localStorage.getItem('ru4_t')||'[]');
+let diary=JSON.parse(localStorage.getItem('ru4_d')||'{}');
+let weekData=JSON.parse(localStorage.getItem('ru4_w')||'{}');
+let earnedBadges=JSON.parse(localStorage.getItem('ru4_b')||'[]');
+let water=parseInt(localStorage.getItem('ru4_water')||'0');
+let waterGoal=parseInt(localStorage.getItem('ru4_wg')||'8');
+let steps=parseInt(localStorage.getItem('ru4_steps')||'0');
+let stepsGoal=parseInt(localStorage.getItem('ru4_sg')||'8000');
+let pomoSessions=parseInt(localStorage.getItem('ru4_ps')||'0');
+let userName=localStorage.getItem('ru4_name')||'';
+let darkMode=localStorage.getItem('ru4_dark')==='1';
+let lang=localStorage.getItem('ru4_lang')||'en';
+let smartReminder=localStorage.getItem('ru4_sr')!=='0';
+let diaryOffset=0,currentMood='';
+let hEmoji='🏃',hColor='#2d6a4f',tEmoji='⏰',tColor='#2d6a4f',editEmoji='⏰',editColor='#2d6a4f';
+let editingIdx=-1,tempWG=8,tempPomo={focus:25,short:5,long:15};
+const notifTimers={};
+const DS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const MS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const MF=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const MFH=['जनवरी','फरवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितंबर','अक्टूबर','नवंबर','दिसंबर'];
+
+const POMO_MODES={
+  focus:{mins:parseInt(localStorage.getItem('ru4_pf')||'25'),label:'FOCUS TIME',color:'#e76f51'},
+  short:{mins:parseInt(localStorage.getItem('ru4_ps2')||'5'),label:'SHORT BREAK',color:'#2d6a4f'},
+  long:{mins:parseInt(localStorage.getItem('ru4_pl')||'15'),label:'LONG BREAK',color:'#2563eb'}
+};
+let pomoMode='focus',pomoRemaining=POMO_MODES.focus.mins*60,pomoRunning=false,pomoInterval=null;
+
+const QUOTES=[
+  {t:"The secret of getting ahead is getting started.",a:"Mark Twain"},
+  {t:"Small steps every day lead to big changes every year.",a:"RiseUp"},
+  {t:"Your future self will thank you for what you do today.",a:"RiseUp"},
+  {t:"Discipline is choosing between what you want now and what you want most.",a:"Augusta F. Kantra"},
+  {t:"It does not matter how slowly you go as long as you do not stop.",a:"Confucius"},
+  {t:"Success is the sum of small efforts repeated day in and day out.",a:"Robert Collier"},
+  {t:"Don't count the days, make the days count.",a:"Muhammad Ali"},
+  {t:"Habits are the compound interest of self-improvement.",a:"James Clear"},
+  {t:"Every morning is a new chance to be better than yesterday.",a:"RiseUp"},
+  {t:"Wake up with determination. Go to bed with satisfaction.",a:"RiseUp"},
+  {t:"Take care of your body. It's the only place you have to live.",a:"Jim Rohn"},
+  {t:"Believe you can and you're halfway there.",a:"Theodore Roosevelt"},
+  {t:"Push yourself because no one else is going to do it for you.",a:"RiseUp"},
+  {t:"Energy and persistence conquer all things.",a:"Benjamin Franklin"},
+  {t:"You don't have to be great to start, but you have to start to be great.",a:"Zig Ziglar"},
+];
+let qIdx=parseInt(localStorage.getItem('ru4_qi')||'0');
+function showQuote(i){const q=QUOTES[i%QUOTES.length];document.getElementById('quoteText').textContent=q.t;document.getElementById('quoteAuthor').textContent='— '+q.a;}
+function newQuote(){qIdx=(qIdx+1)%QUOTES.length;sv('ru4_qi',qIdx);showQuote(qIdx);toast('✨');}
+showQuote(qIdx);
+
+// ===== UTILS =====
+function sv(k,v){localStorage.setItem(k,typeof v==='object'?JSON.stringify(v):String(v));}
+let tT;function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('show'),2500);}
+function dateKey(o=0){const d=new Date();d.setDate(d.getDate()+o);return d.toISOString().slice(0,10);}
+function fmtDate(o=0){const d=new Date();d.setDate(d.getDate()+o);const mn=lang==='hi'?MFH:MS;return `${DS[d.getDay()]}, ${d.getDate()} ${mn[d.getMonth()]} ${d.getFullYear()}`;}
+function openModal(id){document.getElementById(id).classList.add('show');}
+function closeModal(id){document.getElementById(id).classList.remove('show');}
+function toggleGrid(id){document.getElementById(id).classList.toggle('show');}
+function toggleDay(el){el.classList.toggle('sel');}
+const t=()=>T[lang];
+
+// ===== LANGUAGE =====
+function applyLang(){
+  const l=t();
+  // Nav
+  document.getElementById('lNavHome').textContent=l.navHome;
+  document.getElementById('lNavHabits').textContent=l.navHabits;
+  document.getElementById('lNavWater').textContent=l.navWater;
+  document.getElementById('lNavFocus').textContent=l.navFocus;
+  document.getElementById('lNavMore').textContent=l.navMore;
+  // Home
+  document.getElementById('lHabits').textContent=l.habits;
+  document.getElementById('lDone').textContent=l.done;
+  document.getElementById('lTapQuote').textContent=l.tapQuote;
+  document.getElementById('lTodayProg').textContent=l.todayProg;
+  document.getElementById('lHydration').textContent=l.hydration;
+  document.getElementById('lTrack').textContent=l.track;
+  document.getElementById('lHabitsToday').textContent='✅ '+l.habits;
+  document.getElementById('lAllHabits').textContent=l.allHabits;
+  document.getElementById('lNoHabits').textContent=l.noHabits;
+  document.getElementById('lShareHabits').textContent=l.shareHabits;
+  document.getElementById('lShareWater').textContent=l.shareWater;
+  document.getElementById('lShareSteps').textContent=l.shareSteps;
+  document.getElementById('lShareFocus').textContent=l.shareFocus;
+  document.getElementById('lShareWA').textContent=l.shareWA;
+  document.getElementById('lCopy').textContent=l.copy;
+  document.getElementById('lImage').textContent=l.image;
+  // Habits
+  document.getElementById('lMyHabits').textContent=l.myHabits;
+  document.getElementById('lHabitSub').textContent=l.habitSub;
+  document.getElementById('lTodayProg2').textContent=l.todayProg;
+  document.getElementById('lAddHabit').textContent=l.addHabit;
+  document.getElementById('hInput').placeholder=l.habitPlaceholder;
+  document.getElementById('lAddHabitBtn').textContent=l.addHabitBtn;
+  document.getElementById('lAddFirst').textContent=l.addFirst;
+  // Water
+  document.getElementById('lWaterTracker').textContent=l.waterTracker;
+  document.getElementById('lWaterSub').textContent=l.waterSub;
+  document.getElementById('lTodayIntake').textContent=l.todayIntake;
+  document.getElementById('lEditGoal').textContent=l.editGoal;
+  document.getElementById('lAddGlass').textContent=l.addGlass;
+  document.getElementById('lRemove').textContent=l.remove;
+  // Focus
+  document.getElementById('lFocusFitness').textContent=l.focusFitness;
+  document.getElementById('lFocusSub').textContent=l.focusSub;
+  document.getElementById('lPomoTimer').textContent=l.pomoTimer;
+  document.getElementById('lEditTiming').textContent=l.editTiming;
+  document.getElementById('lFocusMode').textContent=l.focusMode;
+  document.getElementById('lShortBreak').textContent=l.shortBreak;
+  document.getElementById('lLongBreak').textContent=l.longBreak;
+  document.getElementById('lSessionsToday').textContent=l.sessionToday;
+  document.getElementById('lStepCounter').textContent=l.stepCounter;
+  document.getElementById('lGoal').textContent=l.goal;
+  document.getElementById('lCustom').textContent=l.custom;
+  document.getElementById('lAdd').textContent=l.add;
+  document.getElementById('lReset').textContent=l.reset;
+  // More tabs
+  document.getElementById('lTabSchedule').textContent=l.schedule;
+  document.getElementById('lTabDiary').textContent=l.diary;
+  document.getElementById('lTabBadges').textContent=l.badges;
+  document.getElementById('lTabStats').textContent=l.stats;
+  document.getElementById('lTabProfile').textContent=l.profile;
+  // Schedule
+  document.getElementById('lMyRoutine').textContent=l.myRoutine;
+  document.getElementById('lNoSchedule').textContent=l.noSchedule;
+  document.getElementById('lAddRoutine').textContent=l.addRoutine;
+  document.getElementById('tInput').placeholder=l.activityPlaceholder;
+  document.getElementById('lStartTime').textContent=l.startTime;
+  document.getElementById('lColor').textContent=l.color;
+  document.getElementById('lRepeatDays').textContent=l.repeatDays;
+  document.getElementById('lEnableNotif').textContent=l.enableNotif;
+  document.getElementById('lAddScheduleBtn').textContent=l.addScheduleBtn;
+  document.getElementById('lNotifText').textContent=l.notifText;
+  document.getElementById('lEnable').textContent=l.enable;
+  // Diary
+  document.getElementById('lHowWasDay').textContent=l.howWasDay;
+  document.getElementById('lWriteEntry').textContent=l.writeEntry;
+  document.getElementById('diaryTa').placeholder=l.diaryPlaceholder;
+  document.getElementById('lSaveEntry').textContent=l.saveEntry;
+  document.getElementById('lPastEntries').textContent=l.pastEntries;
+  document.getElementById('lNoEntries').textContent=l.noEntries;
+  // Badges
+  document.getElementById('lAchievements').textContent=l.achievements;
+  document.getElementById('lEarnBadges').textContent=l.earnBadges;
+  document.getElementById('lBadgesEarned').textContent=l.badgesEarned;
+  // Stats
+  document.getElementById('lWeeklyOverview').textContent=l.weeklyOverview;
+  document.getElementById('lHabitsWeek').textContent=l.habitsWeek;
+  document.getElementById('lWaterWeek').textContent=l.waterWeek;
+  document.getElementById('lStepsWeek').textContent=l.stepsWeek;
+  document.getElementById('lFocusWeek').textContent=l.focusWeek;
+  document.getElementById('lLast7Days').textContent=l.last7;
+  document.getElementById('lBestStreaks').textContent=l.bestStreaks;
+  // Profile
+  document.getElementById('lSettings').textContent=l.settings;
+  document.getElementById('lDarkMode').textContent=l.darkMode;
+  document.getElementById('lLanguage').textContent=l.language;
+  document.getElementById('lChangeName').textContent=l.changeName;
+  document.getElementById('lSmartRemTitle').textContent=l.smartRemTitle;
+  document.getElementById('lSmartRemSub').textContent=l.smartRemSub;
+  document.getElementById('lEdit').textContent=l.edit;
+  document.getElementById('lResetAll').textContent=l.resetAll;
+  document.getElementById('lPHabits').textContent=l.habits;
+  document.getElementById('lPBadges').textContent=l.badges;
+  // Modals
+  document.getElementById('lEditItem').textContent=l.editItem;
+  document.getElementById('lTimeLabel').textContent=l.timeLabel;
+  document.getElementById('lColorLabel').textContent=l.colorLabel;
+  document.getElementById('lRepeatLabel').textContent=l.repeatLabel;
+  document.getElementById('lNotifLabel').textContent=l.notifLabel;
+  document.getElementById('lSaveChanges').textContent=l.saveChanges;
+  document.getElementById('lEditTimerTitle').textContent=l.editTimerTitle;
+  document.getElementById('lFocusLabel').textContent=l.focusLabel;
+  document.getElementById('lShortLabel').textContent=l.shortLabel;
+  document.getElementById('lLongLabel').textContent=l.longLabel;
+  document.getElementById('lSaveApply').textContent=l.saveApply;
+  document.getElementById('lSetWaterGoal').textContent=l.setWaterGoal;
+  document.getElementById('lHowManyGlasses').textContent=l.howManyGlasses;
+  document.getElementById('lSetGoal').textContent=l.setGoal;
+  document.getElementById('lChangeNameTitle').textContent=l.changeNameTitle;
+  document.getElementById('lSaveName').textContent=l.saveName;
+  document.getElementById('lInstallTitle').textContent=l.installTitle;
+  document.getElementById('lInstallSub').textContent=l.installSub;
+  document.getElementById('lInstall').textContent=l.install;
+  // Lang toggle
+  document.getElementById('langEN').classList.toggle('active',lang==='en');
+  document.getElementById('langHI').classList.toggle('active',lang==='hi');
+  // Onboard
+  document.getElementById('obSub').textContent=lang==='hi'?'आपकी रोज़ाना ग्रोथ ऐप। आपका नाम बताइए!':'Your personal daily growth app. Let\'s start by knowing your name!';
+  document.getElementById('obBtn').textContent=lang==='hi'?'आगे बढ़ें 🚀':'Let\'s Rise Up 🚀';
+  document.getElementById('nameInput').placeholder=lang==='hi'?'अपना नाम लिखें...':'Enter your name...';
+  document.getElementById('langBtn').textContent=lang==='hi'?'🇬🇧':'🇮🇳';
+}
+function setLang(l){lang=l;sv('ru4_lang',l);applyLang();setupHero();toast(l==='hi'?'हिंदी चालू! 🇮🇳':'English mode! 🇬🇧');}
+function toggleLang(){setLang(lang==='en'?'hi':'en');}
+
+// ===== DARK MODE =====
+function applyDark(){
+  document.documentElement.setAttribute('data-theme',darkMode?'dark':'light');
+  document.getElementById('darkBtn').textContent=darkMode?'☀️':'🌙';
+  document.getElementById('darkModeToggle').classList.toggle('on',darkMode);
+  document.getElementById('themeColorMeta').content=darkMode?'#0d0d12':'#ffffff';
+}
+function toggleDark(){darkMode=!darkMode;sv('ru4_dark',darkMode?'1':'0');applyDark();}
+applyDark();
+
+// ===== SPLASH =====
+setTimeout(()=>{
+  document.getElementById('splash').style.opacity='0';
+  setTimeout(()=>{
+    document.getElementById('splash').style.display='none';
+    checkOnboard();
+  },500);
+},2000);
+
+// ===== ONBOARD =====
+function checkOnboard(){
+  if(!userName){document.getElementById('onboard').style.display='flex';}
+  else{document.getElementById('onboard').style.display='none';initApp();}
+}
+function finishOnboard(){
+  const n=document.getElementById('nameInput').value.trim();
+  if(!n){document.getElementById('nameInput').style.borderColor='var(--red)';return;}
+  userName=n;sv('ru4_name',n);
+  document.getElementById('onboard').style.display='none';
+  initApp();toast(`🎉 ${lang==='hi'?'स्वागत है':'Welcome'}, ${n}!`);
+}
+document.getElementById('nameInput').addEventListener('keydown',e=>{if(e.key==='Enter')finishOnboard();});
+
+// ===== INIT =====
+function initApp(){
+  applyLang();
+  const today=new Date().toDateString();
+  if(localStorage.getItem('ru4_lastday')!==today){
+    const yk=dateKey(-1);
+    weekData[yk]={habits:habits.filter(h=>h.done).length,water,steps,pomos:pomoSessions};
+    sv('ru4_w',weekData);
+    habits=habits.map(h=>({...h,done:false}));sv('ru4_h',habits);
+    water=0;sv('ru4_water','0');steps=0;sv('ru4_steps','0');pomoSessions=0;sv('ru4_ps','0');
+    sv('ru4_lastday',today);
+  }
+  setupHero();renderHabits();renderWater();renderSteps();updateHome();
+  renderTimeItems();startClock();checkNotifBanner();schedSmartReminder();checkBadges();
+}
+
+// ===== NAV =====
+function showPage(name,btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  btn.classList.add('active');
+  if(name==='home'){updateHome();updateShareCard();}
+  if(name==='more'){startClock();checkNotifBanner();}
+  if(name==='water')renderWater();
+  if(name==='focus')updatePomoDisplay();
+}
+function showSub(name,btn){
+  ['schedule','diary','badges','stats','profile'].forEach(s=>document.getElementById('sub-'+s).style.display='none');
+  document.getElementById('sub-'+name).style.display='block';
+  document.querySelectorAll('.sub-tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  if(name==='diary')renderDiary();
+  if(name==='badges')renderBadges();
+  if(name==='stats')renderStats();
+  if(name==='profile')renderProfile();
+}
+
+// ===== HERO =====
+function setupHero(){
+  const h=new Date().getHours();
+  const l=t();
+  const greet=h<12?l.greetMorn:h<17?l.greetAfter:l.greetEve;
+  const emoji=h<12?'☀️':h<17?'🌤️':'🌙';
+  document.getElementById('heroGreeting').innerHTML=`${greet} ${emoji}, <span>${userName}!</span>`;
+  const now=new Date();
+  document.getElementById('heroDate').textContent=`${DS[now.getDay()]}, ${now.getDate()} ${MS[now.getMonth()]} ${now.getFullYear()}`;
+}
+
+// ===== EMOJI/COLOR =====
+function se(type,e){
+  const m={h:{btn:'hEmojiBtn',grid:'hEmojiGrid'},t:{btn:'tEmojiBtn',grid:'tEmojiGrid'},edit:{btn:'editEmojiBtn',grid:'editEmojiGrid'}};
+  if(type==='h')hEmoji=e;else if(type==='t')tEmoji=e;else editEmoji=e;
+  document.getElementById(m[type].btn).textContent=e;
+  document.getElementById(m[type].grid).classList.remove('show');
+}
+function sc(type,el){
+  const rows={h:'hColorRow',t:'tColorRow',edit:'editColorRow'};
+  document.querySelectorAll('#'+rows[type]+' .cdot').forEach(d=>d.classList.remove('sel'));
+  el.classList.add('sel');
+  if(type==='h')hColor=el.dataset.c;else if(type==='t')tColor=el.dataset.c;else editColor=el.dataset.c;
+}
+
+// ===== HABITS =====
+function renderHabits(){
+  ['habitsList','homeHabitsList'].forEach(id=>{
+    const list=document.getElementById(id);
+    list.querySelectorAll('.habit-card').forEach(e=>e.remove());
+  });
+  document.getElementById('habEmpty').classList.toggle('show',habits.length===0);
+  document.getElementById('homeHabEmpty').classList.toggle('show',habits.length===0);
+  habits.forEach((h,i)=>{
+    ['habitsList','homeHabitsList'].forEach(id=>{
+      const c=document.createElement('div');
+      c.className=`habit-card${h.done?' done':''}`;
+      c.style.setProperty('--hc',h.color||'#2d6a4f');
+      c.style.animationDelay=`${i*.06}s`;
+      c.innerHTML=`<div class="h-emoji">${h.emoji}</div><div class="h-info"><div class="h-name">${h.name}</div><div class="h-meta">🔥 ${h.streak||0} ${lang==='hi'?'दिन की स्ट्रीक':'day streak'}</div></div><div class="h-actions"><button class="del-btn" onclick="delHabit(${i},event)">×</button><div class="check-box">${h.done?'✓':''}</div></div>`;
+      c.addEventListener('click',()=>toggleHabit(i));
+      document.getElementById(id).appendChild(c);
+    });
+  });
+  const total=habits.length,done=habits.filter(h=>h.done).length;
+  const pct=total>0?Math.round(done/total*100):0;
+  document.getElementById('hPct').textContent=pct+'%';
+  document.getElementById('hBar').style.width=pct+'%';
+  document.getElementById('hsTotal').textContent=total;
+  document.getElementById('hsDone').textContent=done;
+  document.getElementById('hsStreak').textContent=habits.reduce((m,h)=>Math.max(m,h.streak||0),0);
+  updateHome();updateShareCard();checkBadges();
+}
+function toggleHabit(i){
+  habits[i].done=!habits[i].done;
+  if(habits[i].done){habits[i].streak=(habits[i].streak||0)+1;toast(`🎉 "${habits[i].name}" ${t().toastHabitDone}`);}
+  sv('ru4_h',habits);renderHabits();
+}
+function delHabit(i,e){e.stopPropagation();const n=habits[i].name;habits.splice(i,1);sv('ru4_h',habits);renderHabits();toast(`🗑️ "${n}" ${t().toastDeleted}`);}
+function addHabit(){
+  const inp=document.getElementById('hInput');const name=inp.value.trim();
+  if(!name){toast('⚠️');inp.focus();return;}
+  habits.push({name,emoji:hEmoji,color:hColor,done:false,streak:0});
+  sv('ru4_h',habits);renderHabits();inp.value='';
+  toast(`✅ "${name}" ${t().toastAdded}`);
+  document.getElementById('hEmojiGrid').classList.remove('show');
+}
+document.getElementById('hInput').addEventListener('keydown',e=>{if(e.key==='Enter')addHabit();});
+
+// ===== HOME =====
+function updateHome(){
+  const total=habits.length,done=habits.filter(h=>h.done).length;
+  const pct=total>0?Math.round(done/total*100):0;
+  document.getElementById('homePct').textContent=pct+'%';
+  document.getElementById('homeBar').style.width=pct+'%';
+  const w=parseInt(localStorage.getItem('ru4_water')||'0');
+  const wg=parseInt(localStorage.getItem('ru4_wg')||'8');
+  document.getElementById('homeWaterTxt').textContent=`${w} / ${wg}`;
+  document.getElementById('homeWaterBar').style.width=Math.min(w/wg*100,100)+'%';
+}
+
+// ===== SHARE =====
+function updateShareCard(){
+  const done=habits.filter(h=>h.done).length,total=habits.length;
+  document.getElementById('shareHabitStat').textContent=`${done}/${total}`;
+  document.getElementById('shareWaterStat').textContent=water;
+  document.getElementById('shareStepsStat').textContent=steps>=1000?`${(steps/1000).toFixed(1)}k`:steps;
+  document.getElementById('sharePomoStat').textContent=pomoSessions;
+  const now=new Date();
+  document.getElementById('shareTitle').textContent=`🌅 ${lang==='hi'?'आज की प्रगति':"My Progress Today"}`;
+  document.getElementById('shareSubText').textContent=`${DS[now.getDay()]}, ${now.getDate()} ${MS[now.getMonth()]} • via RiseUp`;
+}
+function getShareText(){
+  const done=habits.filter(h=>h.done).length,total=habits.length;
+  const now=new Date();
+  const pct=total>0?Math.round(done/total*100):0;
+  if(lang==='hi'){
+    return `🌅 *RiseUp - आज की प्रगति*\n📅 ${DS[now.getDay()]}, ${now.getDate()} ${MS[now.getMonth()]}\n\n✅ आदतें: ${done}/${total} (${pct}%)\n💧 पानी: ${water}/${waterGoal} गिलास\n👟 कदम: ${steps.toLocaleString()}\n🍅 फोकस: ${pomoSessions} सत्र\n\n📱 RiseUp ऐप डाउनलोड करें!`;
+  }
+  return `🌅 *My RiseUp Progress Today*\n📅 ${DS[now.getDay()]}, ${now.getDate()} ${MS[now.getMonth()]}\n\n✅ Habits: ${done}/${total} (${pct}%)\n💧 Water: ${water}/${waterGoal} glasses\n👟 Steps: ${steps.toLocaleString()}\n🍅 Focus: ${pomoSessions} sessions\n\n📱 Try RiseUp App - Your Daily Growth Companion!`;
+}
+function shareWhatsApp(){
+  const text=encodeURIComponent(getShareText());
+  window.open(`https://wa.me/?text=${text}`,'_blank');
+}
+function shareText(){
+  if(navigator.clipboard){navigator.clipboard.writeText(getShareText()).then(()=>toast(`📋 ${t().toastCopied}`));}
+  else{const ta=document.createElement('textarea');ta.value=getShareText();document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);toast(`📋 ${t().toastCopied}`);}
+}
+function shareImage(){
+  // Create a canvas-based share image
+  const canvas=document.createElement('canvas');
+  canvas.width=600;canvas.height=400;
+  const ctx=canvas.getContext('2d');
+  // Background
+  ctx.fillStyle=darkMode?'#0d0d12':'#1a1916';
+  ctx.fillRect(0,0,600,400);
+  // Green glow
+  const grd=ctx.createRadialGradient(100,100,0,100,100,300);
+  grd.addColorStop(0,'rgba(45,106,79,0.3)');grd.addColorStop(1,'rgba(0,0,0,0)');
+  ctx.fillStyle=grd;ctx.fillRect(0,0,600,400);
+  // Title
+  ctx.fillStyle='white';ctx.font='bold 28px sans-serif';ctx.fillText('🌅 RiseUp Progress',40,60);
+  const now=new Date();
+  ctx.fillStyle='rgba(255,255,255,0.4)';ctx.font='16px sans-serif';
+  ctx.fillText(`${DS[now.getDay()]}, ${now.getDate()} ${MS[now.getMonth()]} ${now.getFullYear()}`,40,90);
+  // Stats
+  const done=habits.filter(h=>h.done).length,total=habits.length;
+  const stats=[
+    {icon:'✅',label:'Habits',val:`${done}/${total}`,color:'#52b788'},
+    {icon:'💧',label:'Water',val:`${water}/${waterGoal}`,color:'#60a5fa'},
+    {icon:'👟',label:'Steps',val:steps.toLocaleString(),color:'#a78bfa'},
+    {icon:'🍅',label:'Focus',val:`${pomoSessions}`,color:'#ff7d5c'},
+  ];
+  stats.forEach((s,i)=>{
+    const x=40+i*140,y=140;
+    ctx.fillStyle='rgba(255,255,255,0.08)';
+    ctx.beginPath();ctx.roundRect(x,y,120,100,12);ctx.fill();
+    ctx.fillStyle=s.color;ctx.font='bold 24px sans-serif';ctx.fillText(s.val,x+14,y+44);
+    ctx.fillStyle='rgba(255,255,255,0.5)';ctx.font='13px sans-serif';ctx.fillText(s.icon+' '+s.label,x+14,y+70);
+  });
+  // Footer
+  ctx.fillStyle='rgba(255,255,255,0.3)';ctx.font='13px sans-serif';ctx.fillText('Made with RiseUp App 🌅',40,370);
+  // Download
+  const a=document.createElement('a');a.download='riseup-progress.png';a.href=canvas.toDataURL('image/png');a.click();
+  toast('🖼️ Image saved!');
+}
+
+// ===== WATER =====
+function renderWater(){
+  water=parseInt(localStorage.getItem('ru4_water')||'0');
+  waterGoal=parseInt(localStorage.getItem('ru4_wg')||'8');
+  document.getElementById('waterCountTxt').textContent=water;
+  document.getElementById('wGoalShow').textContent=waterGoal;
+  document.getElementById('waterProgBar').style.width=Math.min(water/waterGoal*100,100)+'%';
+  const msgs=lang==='hi'?['हाइड्रेटेड रहें! 💪','अच्छी शुरुआत!','बढ़िया चल रहा है!','लगभग आधा!','आधे तक पहुंचे! 👍','लगभग आ गए!','एक और! 💧','लक्ष्य पूरा! 🎉']:['Stay hydrated! 💪','Good start!','Keep going! 💧','Almost halfway!','Halfway! 👍','Almost there!','One more! 💧','Goal reached! 🎉'];
+  document.getElementById('waterMsg').textContent=msgs[Math.min(Math.floor(water/waterGoal*(msgs.length-1)),msgs.length-1)];
+  const gc=document.getElementById('waterGlasses');gc.innerHTML='';
+  for(let i=0;i<waterGoal;i++){
+    const g=document.createElement('div');g.className=`glass${i<water?' filled':''}`;g.textContent='💧';
+    g.onclick=()=>{water=i<water?i:i+1;sv('ru4_water',water);renderWater();updateHome();updateShareCard();checkBadges();};
+    gc.appendChild(g);
+  }
+  updateHome();updateShareCard();
+}
+function addWater(){if(water>=waterGoal){toast(`🎉 ${t().toastWaterGoal}`);return;}water++;sv('ru4_water',water);renderWater();updateHome();updateShareCard();checkBadges();toast(`💧 ${t().toastWater}`);}
+function removeWater(){if(water<=0)return;water--;sv('ru4_water',water);renderWater();updateHome();}
+function quickAddWater(){if(water>=waterGoal){toast(`🎉 ${t().toastWaterGoal}`);return;}water++;sv('ru4_water',water);updateHome();updateShareCard();toast(`💧 ${t().toastWater}`);}
+function adjWG(d){tempWG=Math.max(1,Math.min(20,tempWG+d));document.getElementById('wgDisplay').textContent=tempWG;}
+function saveWaterGoal(){waterGoal=tempWG;sv('ru4_wg',waterGoal);renderWater();closeModal('waterGoalModalEl');toast(`✅ ${waterGoal}`);}
+function openModal_(id){tempWG=waterGoal;document.getElementById('wgDisplay').textContent=tempWG;openModal(id);}
+
+// ===== STEPS =====
+document.getElementById('stepsGoalSel').value=stepsGoal;
+function renderSteps(){
+  document.getElementById('stepsTxt').textContent=steps.toLocaleString();
+  const pct=Math.min(steps/stepsGoal*100,100);
+  document.getElementById('stepsBar').style.width=pct+'%';
+  document.getElementById('stepsPct').textContent=Math.round(pct)+'%';
+  document.getElementById('stepsGoalLbl').textContent=stepsGoal.toLocaleString();
+}
+function addSteps(n){steps=Math.min(steps+n,99999);sv('ru4_steps',steps);renderSteps();updateShareCard();checkBadges();toast(`👟 +${n.toLocaleString()} ${t().toastSteps}`);}
+function resetSteps(){steps=0;sv('ru4_steps',steps);renderSteps();toast(`👟 ${t().reset}`);}
+function changeStepsGoal(){stepsGoal=parseInt(document.getElementById('stepsGoalSel').value);sv('ru4_sg',stepsGoal);renderSteps();}
+function toggleStepsCustom(){const r=document.getElementById('stepsCustomRow');r.style.display=r.style.display==='none'?'flex':'none';}
+function addCustomSteps(){const v=parseInt(document.getElementById('stepsCustomInput').value);if(!v||v<=0)return;addSteps(v);document.getElementById('stepsCustomInput').value='';document.getElementById('stepsCustomRow').style.display='none';}
+
+// ===== POMODORO =====
+function updatePomoDisplay(){
+  const m=Math.floor(pomoRemaining/60),s=pomoRemaining%60;
+  document.getElementById('pomoTime').textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  document.getElementById('pomoLabel').textContent=POMO_MODES[pomoMode].label;
+  const total=POMO_MODES[pomoMode].mins*60;
+  const pct=((total-pomoRemaining)/total*100).toFixed(1);
+  document.getElementById('pomoRing').style.background=`conic-gradient(${POMO_MODES[pomoMode].color} ${pct}%,var(--bg) 0)`;
+  document.getElementById('pomoSessionsTxt').textContent=pomoSessions;
+}
+function setPomoMode(mode,btn){
+  if(pomoRunning)return;
+  pomoMode=mode;pomoRemaining=POMO_MODES[mode].mins*60;
+  document.querySelectorAll('.pomo-mode-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');updatePomoDisplay();
+}
+function togglePomo(){
+  pomoRunning=!pomoRunning;
+  document.getElementById('pomoPlayBtn').textContent=pomoRunning?'⏸':'▶';
+  if(pomoRunning){
+    pomoInterval=setInterval(()=>{
+      pomoRemaining--;
+      if(pomoRemaining<=0){
+        clearInterval(pomoInterval);pomoRunning=false;
+        document.getElementById('pomoPlayBtn').textContent='▶';
+        if(pomoMode==='focus'){pomoSessions++;sv('ru4_ps',pomoSessions);}
+        const msg=pomoMode==='focus'?(lang==='hi'?`🍅 फोकस पूरा! सत्र ${pomoSessions}`:`🍅 Focus done! Session ${pomoSessions}`):(lang==='hi'?'✅ ब्रेक खत्म!':'✅ Break done!');
+        toast(msg);
+        if('Notification' in window&&Notification.permission==='granted'){try{new Notification(msg,{body:pomoMode==='focus'?'Take a short break!':'Back to focus!'});}catch(e){}}
+        pomoRemaining=POMO_MODES[pomoMode].mins*60;updateShareCard();checkBadges();
+      }
+      updatePomoDisplay();
+    },1000);
+  } else clearInterval(pomoInterval);
+}
+function resetPomo(){clearInterval(pomoInterval);pomoRunning=false;document.getElementById('pomoPlayBtn').textContent='▶';pomoRemaining=POMO_MODES[pomoMode].mins*60;updatePomoDisplay();}
+function skipPomo(){clearInterval(pomoInterval);pomoRunning=false;document.getElementById('pomoPlayBtn').textContent='▶';pomoRemaining=0;updatePomoDisplay();}
+function openPomoEdit(){
+  tempPomo={focus:POMO_MODES.focus.mins,short:POMO_MODES.short.mins,long:POMO_MODES.long.mins};
+  document.getElementById('focusMins').textContent=tempPomo.focus;
+  document.getElementById('shortMins').textContent=tempPomo.short;
+  document.getElementById('longMins').textContent=tempPomo.long;
+  openModal('pomoEditModal');
+}
+function adjPomo(mode,d){
+  const mn=mode==='short'?1:5,mx=mode==='short'?60:180;
+  tempPomo[mode]=Math.max(mn,Math.min(mx,tempPomo[mode]+d));
+  document.getElementById(mode==='focus'?'focusMins':mode==='short'?'shortMins':'longMins').textContent=tempPomo[mode];
+}
+function savePomoDurations(){
+  if(pomoRunning){toast('⚠️');return;}
+  Object.keys(tempPomo).forEach(k=>{POMO_MODES[k].mins=tempPomo[k];sv('ru4_p'+k[0],tempPomo[k]);});
+  pomoRemaining=POMO_MODES[pomoMode].mins*60;
+  updatePomoDisplay();closeModal('pomoEditModal');toast('✅');
+}
+updatePomoDisplay();
+
+// ===== TIMETABLE =====
+function renderTimeItems(){
+  const list=document.getElementById('timeList');
+  list.querySelectorAll('.time-card').forEach(e=>e.remove());
+  const sorted=[...timeItems].sort((a,b)=>a.time.localeCompare(b.time));
+  document.getElementById('timeEmpty').classList.toggle('show',sorted.length===0);
+  sorted.forEach((item,i)=>{
+    const idx=timeItems.findIndex(x=>x.id===item.id);
+    const c=document.createElement('div');c.className='time-card';c.style.setProperty('--tc',item.color||'#2d6a4f');c.style.animationDelay=`${i*.06}s`;
+    const dStr=item.days&&item.days.length?item.days.join(', '):(lang==='hi'?'हर दिन':'Every day');
+    const nOn=item.notif!==false;
+    c.innerHTML=`<div style="font-size:22px">${item.emoji}</div><div class="time-badge">${item.time}</div><div class="time-info"><div class="time-title">${item.name}</div><div class="time-days">${dStr}</div></div><div class="${nOn?'notif-pill':'notif-pill off'}">${nOn?'🔔':'🔕'}</div><button class="edit-btn" onclick="openEditModal(${idx})">✏️</button><button class="del-btn" style="opacity:1" onclick="delTime(${idx})">×</button>`;
+    list.appendChild(c);
+  });
+  updateClockNext();
+}
+function addTimeItem(){
+  const name=document.getElementById('tInput').value.trim();
+  const time=document.getElementById('tTimeInput').value;
+  if(!name||!time){toast('⚠️');return;}
+  const days=[...document.querySelectorAll('#daysRow .day-chip.sel')].map(d=>d.dataset.d);
+  const notif=document.getElementById('notifToggle').classList.contains('on');
+  const item={id:Date.now(),name,emoji:tEmoji,color:tColor,time,days,notif};
+  timeItems.push(item);sv('ru4_t',timeItems);renderTimeItems();
+  if(notif)schedNotif(item);
+  document.getElementById('tInput').value='';document.getElementById('tTimeInput').value='';
+  document.getElementById('tEmojiGrid').classList.remove('show');
+  toast(`✅ "${name}" ${t().toastAdded}`);checkBadges();
+}
+function delTime(i){const n=timeItems[i].name;timeItems.splice(i,1);sv('ru4_t',timeItems);renderTimeItems();toast(`🗑️ "${n}" ${t().toastDeleted}`);}
+function openEditModal(idx){
+  editingIdx=idx;const item=timeItems[idx];
+  editEmoji=item.emoji;editColor=item.color||'#2d6a4f';
+  document.getElementById('editEmojiBtn').textContent=editEmoji;
+  document.getElementById('editName').value=item.name;
+  document.getElementById('editTime').value=item.time;
+  document.getElementById('editNotifToggle').classList.toggle('on',item.notif!==false);
+  document.querySelectorAll('#editColorRow .cdot').forEach(d=>d.classList.toggle('sel',d.dataset.c===editColor));
+  document.querySelectorAll('#editDaysRow .day-chip').forEach(d=>d.classList.toggle('sel',item.days&&item.days.includes(d.dataset.d)));
+  document.getElementById('editEmojiGrid').classList.remove('show');
+  openModal('editModal');
+}
+function saveEditModal(){
+  const name=document.getElementById('editName').value.trim();
+  const time=document.getElementById('editTime').value;
+  if(!name||!time){toast('⚠️');return;}
+  const days=[...document.querySelectorAll('#editDaysRow .day-chip.sel')].map(d=>d.dataset.d);
+  const notif=document.getElementById('editNotifToggle').classList.contains('on');
+  timeItems[editingIdx]={...timeItems[editingIdx],name,emoji:editEmoji,color:editColor,time,days,notif};
+  sv('ru4_t',timeItems);renderTimeItems();closeModal('editModal');
+  if(notif)schedNotif(timeItems[editingIdx]);
+  toast(`✅ "${name}" ${t().toastAdded}`);
+}
+
+// Clock
+let clockInt;
+function startClock(){updateClock();if(!clockInt)clockInt=setInterval(updateClock,20000);}
+function updateClock(){
+  const now=new Date();
+  document.getElementById('clockFace').textContent=`${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+  document.getElementById('clockDay').textContent=`${['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][now.getDay()]}, ${now.getDate()} ${MS[now.getMonth()]}`;
+  updateClockNext();
+}
+function updateClockNext(){
+  const now=new Date(),curMin=now.getHours()*60+now.getMinutes(),dayS=DS[now.getDay()];
+  const up=timeItems.filter(i=>!i.days||!i.days.length||i.days.includes(dayS)).map(i=>{const[h,m]=i.time.split(':').map(Number);return{...i,total:h*60+m};}).filter(i=>i.total>curMin).sort((a,b)=>a.total-b.total);
+  const el=document.getElementById('clockNext');
+  if(up.length){const nx=up[0],diff=nx.total-curMin,h=Math.floor(diff/60),m=diff%60;el.innerHTML=`${lang==='hi'?'अगला':'Next'}: <em style="color:#74c69d">${nx.emoji} ${nx.name} ${lang==='hi'?'में':'in'} ${h>0?h+(lang==='hi'?'घ ':' h '):''}${m}${lang==='hi'?'मि':'m'}</em>`;}
+  else el.textContent=lang==='hi'?'आज के सभी काम पूरे ✨':'No more tasks today ✨';
+}
+function checkNotifBanner(){if('Notification' in window&&Notification.permission==='default')document.getElementById('notifBanner').style.display='flex';}
+function reqNotif(){if(!('Notification' in window)){toast('⚠️');return;}Notification.requestPermission().then(p=>{if(p==='granted'){toast(`✅ ${t().enable}!`);document.getElementById('notifBanner').style.display='none';timeItems.filter(i=>i.notif).forEach(schedNotif);}else toast('❌');});}
+function schedNotif(item){if(!('Notification' in window)||Notification.permission!=='granted'){checkNotifBanner();return;}const[hh,mm]=item.time.split(':').map(Number);const now=new Date(),tgt=new Date();tgt.setHours(hh,mm,0,0);if(tgt<=now)tgt.setDate(tgt.getDate()+1);const delay=tgt-now;if(notifTimers[item.id])clearTimeout(notifTimers[item.id]);notifTimers[item.id]=setTimeout(()=>{try{new Notification(`⏰ ${item.name}`,{body:`${item.emoji} "${item.name}" ${lang==='hi'?'शुरू होने का समय!':'starts now!'}`});}catch(e){}},delay);}
+function schedSmartReminder(){if(!smartReminder||!('Notification' in window)||Notification.permission!=='granted')return;const now=new Date();const tgt=new Date();tgt.setHours(20,0,0,0);if(tgt<=now)return;setTimeout(()=>{if(habits.filter(h=>h.done).length===0&&habits.length>0){try{new Notification(lang==='hi'?`👋 नमस्ते ${userName}!`:`👋 Hey ${userName}!`,{body:lang==='hi'?'आज अभी तक कोई आदत पूरी नहीं की। समय है उठने का! 💪':'You haven\'t checked any habits today. Time to rise up! 💪'});}catch(e){}}},tgt-now);}
+function toggleSmartReminder(){smartReminder=!smartReminder;sv('ru4_sr',smartReminder?'1':'0');document.getElementById('smartReminderToggle').classList.toggle('on',smartReminder);toast(smartReminder?`🔔`:`🔕`);}
+
+// ===== DIARY =====
+function renderDiary(){
+  const key=dateKey(diaryOffset);const entry=diary[key]||{};
+  const d=new Date();d.setDate(d.getDate()+diaryOffset);
+  const mn=lang==='hi'?MFH:MF;
+  document.getElementById('diaryDateTxt').textContent=`${DS[d.getDay()]}, ${d.getDate()} ${mn[d.getMonth()]}`;
+  document.getElementById('diaryYearTxt').textContent=d.getFullYear();
+  const nb=document.getElementById('diaryNextBtn');
+  nb.style.opacity=diaryOffset>=0?'0.3':'1';nb.style.pointerEvents=diaryOffset>=0?'none':'auto';
+  currentMood=entry.mood||'';
+  document.querySelectorAll('.mood-opt').forEach(el=>el.classList.toggle('sel',el.dataset.m===currentMood));
+  document.getElementById('diaryTa').value=entry.text||'';
+  document.getElementById('dCC').textContent=(entry.text||'').length;
+  renderEntries();
+}
+function changeDiary(dir){if(dir>0&&diaryOffset>=0)return;diaryOffset+=dir;renderDiary();}
+function selMood(el){document.querySelectorAll('.mood-opt').forEach(e=>e.classList.remove('sel'));el.classList.add('sel');currentMood=el.dataset.m;}
+function saveDiary(){
+  const key=dateKey(diaryOffset);const text=document.getElementById('diaryTa').value.trim();
+  if(!text&&!currentMood){toast('⚠️');return;}
+  diary[key]={text,mood:currentMood,date:fmtDate(diaryOffset),saved:new Date().toISOString()};
+  sv('ru4_d',diary);toast(t().toastSaved);renderEntries();checkBadges();
+}
+function renderEntries(){
+  const list=document.getElementById('entryList');
+  list.querySelectorAll('.entry-card').forEach(e=>e.remove());
+  const keys=Object.keys(diary).sort((a,b)=>b.localeCompare(a));
+  document.getElementById('entriesEmpty').classList.toggle('show',keys.length===0);
+  keys.slice(0,10).forEach((key,i)=>{
+    const en=diary[key];const c=document.createElement('div');c.className='entry-card';c.style.animationDelay=`${i*.06}s`;
+    c.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><div style="font-family:'Clash Display',sans-serif;font-weight:600;font-size:13px">${en.date||key}</div><div style="font-size:18px">${en.mood||'📖'}</div></div><div style="font-size:13px;color:var(--muted);line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${en.text||'—'}</div>`;
+    c.addEventListener('click',()=>{const d0=new Date(),dE=new Date(key);diaryOffset=Math.round((dE-d0)/86400000);renderDiary();window.scrollTo({top:0,behavior:'smooth'});});
+    list.appendChild(c);
+  });
+}
+
+// ===== BADGES =====
+const ALL_BADGES=[
+  {id:'first_habit',icon:'🌱',name:'First Step',nameHi:'पहला कदम',desc:'Add first habit',descHi:'पहली आदत जोड़ें',check:()=>habits.length>=1},
+  {id:'habit_done',icon:'✅',name:'On a Roll',nameHi:'शुरुआत',desc:'Complete a habit',descHi:'एक आदत पूरी करें',check:()=>habits.some(h=>h.done)},
+  {id:'all_habits',icon:'🔥',name:'Perfect Day',nameHi:'परफेक्ट डे',desc:'Complete all habits',descHi:'सभी आदतें पूरी करें',check:()=>habits.length>0&&habits.every(h=>h.done)},
+  {id:'streak_3',icon:'⚡',name:'3 Day Streak',nameHi:'3 दिन की स्ट्रीक',desc:'3 days in a row',descHi:'3 दिन लगातार',check:()=>habits.some(h=>(h.streak||0)>=3)},
+  {id:'streak_7',icon:'🏅',name:'Week Warrior',nameHi:'हफ्ते का योद्धा',desc:'7 day streak',descHi:'7 दिन की स्ट्रीक',check:()=>habits.some(h=>(h.streak||0)>=7)},
+  {id:'streak_30',icon:'💎',name:'Iron Habit',nameHi:'आयरन हैबिट',desc:'30 day streak',descHi:'30 दिन की स्ट्रीक',check:()=>habits.some(h=>(h.streak||0)>=30)},
+  {id:'water_goal',icon:'💧',name:'Hydration Hero',nameHi:'हाइड्रेशन हीरो',desc:'Reach water goal',descHi:'पानी का लक्ष्य पूरा',check:()=>water>=waterGoal},
+  {id:'steps_5k',icon:'👟',name:'Walker',nameHi:'वॉकर',desc:'5,000 steps',descHi:'5,000 कदम',check:()=>steps>=5000},
+  {id:'steps_10k',icon:'🏃',name:'Runner',nameHi:'रनर',desc:'10,000 steps',descHi:'10,000 कदम',check:()=>steps>=10000},
+  {id:'focus_1',icon:'🍅',name:'Focused',nameHi:'फोकस्ड',desc:'Complete a Pomodoro',descHi:'एक पोमोदोरो पूरा',check:()=>pomoSessions>=1},
+  {id:'focus_5',icon:'🎯',name:'Deep Work',nameHi:'डीप वर्क',desc:'5 Pomodoro sessions',descHi:'5 पोमोदोरो सत्र',check:()=>pomoSessions>=5},
+  {id:'diary_1',icon:'📖',name:'Dear Diary',nameHi:'प्रिय डायरी',desc:'Write first entry',descHi:'पहली एंट्री लिखें',check:()=>Object.keys(diary).length>=1},
+  {id:'diary_7',icon:'✍️',name:'Journaler',nameHi:'जर्नलर',desc:'7 diary entries',descHi:'7 डायरी एंट्रियां',check:()=>Object.keys(diary).length>=7},
+  {id:'schedule_1',icon:'🗓️',name:'Planner',nameHi:'प्लैनर',desc:'Add schedule item',descHi:'शेड्यूल जोड़ें',check:()=>timeItems.length>=1},
+  {id:'share_1',icon:'📤',name:'Sharer',nameHi:'शेयरर',desc:'Share your progress',descHi:'प्रगति शेयर करें',check:()=>!!localStorage.getItem('ru4_shared')},
+  {id:'early_bird',icon:'🌅',name:'Early Bird',nameHi:'अर्ली बर्ड',desc:'Open before 7 AM',descHi:'सुबह 7 से पहले खोलें',check:()=>new Date().getHours()<7},
+];
+function checkBadges(){
+  ALL_BADGES.forEach(b=>{
+    if(!earnedBadges.includes(b.id)&&b.check()){
+      earnedBadges.push(b.id);sv('ru4_b',earnedBadges);
+      showAchievement(b);
+    }
+  });
+}
+function showAchievement(badge){
+  const p=document.getElementById('achievePopup');
+  document.getElementById('achieveIcon').textContent=badge.icon;
+  document.getElementById('achieveTitle').textContent=(lang==='hi'?'बैज मिला: '+(badge.nameHi||badge.name):'Badge Unlocked: '+badge.name);
+  document.getElementById('achieveDesc').textContent=lang==='hi'?(badge.descHi||badge.desc):badge.desc;
+  p.classList.add('show');
+  setTimeout(()=>p.classList.remove('show'),4000);
+}
+function renderBadges(){
+  const grid=document.getElementById('badgeGrid');grid.innerHTML='';
+  document.getElementById('badgeCountTxt').textContent=`${earnedBadges.length} / ${ALL_BADGES.length}`;
+  ALL_BADGES.forEach(b=>{
+    const isE=earnedBadges.includes(b.id);
+    const c=document.createElement('div');c.className=`badge-item${isE?' earned':' locked'}`;
+    c.innerHTML=`<div class="badge-icon">${b.icon}</div><div class="badge-name">${lang==='hi'?(b.nameHi||b.name):b.name}</div><div class="badge-desc">${lang==='hi'?(b.descHi||b.desc):b.desc}</div>${isE?`<div class="badge-earned-tag">✓ ${lang==='hi'?'मिला':'Earned'}</div>`:''}`;
+    grid.appendChild(c);
+  });
+}
+
+// ===== STATS =====
+function renderStats(){
+  const keys=Array.from({length:7},(_,i)=>dateKey(-i));
+  let tH=0,tW=0,tS=0,tP=0;
+  keys.forEach(k=>{if(weekData[k]){tH+=weekData[k].habits||0;tW+=weekData[k].water||0;tS+=weekData[k].steps||0;tP+=weekData[k].pomos||0;}});
+  tH+=habits.filter(h=>h.done).length;tW+=water;tS+=steps;tP+=pomoSessions;
+  document.getElementById('statHW').textContent=tH;
+  document.getElementById('statWW').textContent=tW;
+  document.getElementById('statSW').textContent=tS>=1000?`${(tS/1000).toFixed(1)}k`:tS;
+  document.getElementById('statPW').textContent=tP;
+  const barRow=document.getElementById('weekBarRow');barRow.innerHTML='';
+  Array.from({length:7},(_,i)=>{
+    const d=new Date();d.setDate(d.getDate()-(6-i));
+    const k=d.toISOString().slice(0,10);
+    const isToday=i===6;
+    const done=isToday?habits.filter(h=>h.done).length:(weekData[k]?.habits||0);
+    const total=isToday?habits.length:Math.max(done,habits.length||1);
+    const pct=total>0?Math.round(done/total*100):0;
+    const w=document.createElement('div');w.className='week-bar-wrap';
+    w.innerHTML=`<div class="week-bar-track"><div class="week-bar-fill" style="height:${pct}%;${isToday?'background:linear-gradient(180deg,var(--accent2),#ff9f7a)':''}"></div></div><div class="week-bar-label" style="${isToday?'color:var(--accent2);font-weight:700':''}">${DS[d.getDay()]}</div>`;
+    barRow.appendChild(w);
+  });
+  const sl=document.getElementById('streakList');sl.innerHTML='';
+  if(habits.length===0){sl.innerHTML=`<div style="font-size:13px;color:var(--muted2)">${t().noHabits||'No habits.'}</div>`;return;}
+  [...habits].sort((a,b)=>(b.streak||0)-(a.streak||0)).slice(0,5).forEach(h=>{
+    const d=document.createElement('div');
+    d.style.cssText='display:flex;align-items:center;gap:10px;padding:10px;background:var(--bg);border-radius:12px;margin-bottom:8px';
+    d.innerHTML=`<div style="font-size:20px">${h.emoji}</div><div style="flex:1"><div style="font-family:Clash Display,sans-serif;font-weight:600;font-size:13px">${h.name}</div></div><div style="font-family:Clash Display,sans-serif;font-weight:700;font-size:16px;color:var(--amber)">🔥 ${h.streak||0}</div>`;
+    sl.appendChild(d);
+  });
+}
+
+// ===== PROFILE =====
+function renderProfile(){
+  document.getElementById('profileName').textContent=userName||'User';
+  document.getElementById('profileSub').textContent=`RiseUp ${lang==='hi'?'सदस्य':'Member'} • ${habits.length} ${t().habits}`;
+  document.getElementById('pSH').textContent=habits.length;
+  document.getElementById('pSB').textContent=earnedBadges.length;
+  document.getElementById('pSS').textContent=habits.reduce((m,h)=>Math.max(m,h.streak||0),0);
+  document.getElementById('smartReminderToggle').classList.toggle('on',smartReminder);
+  document.getElementById('darkModeToggle').classList.toggle('on',darkMode);
+  document.getElementById('langEN').classList.toggle('active',lang==='en');
+  document.getElementById('langHI').classList.toggle('active',lang==='hi');
+}
+function saveName(){const n=document.getElementById('nameEditInput').value.trim();if(!n)return;userName=n;sv('ru4_name',n);setupHero();renderProfile();closeModal('nameEditModal');toast(`✅ ${t().toastNameUpdated}`);}
+function resetAllData(){if(!confirm(t().confirmReset))return;'ru4_h,ru4_t,ru4_d,ru4_w,ru4_b,ru4_water,ru4_steps,ru4_ps,ru4_name,ru4_lastday,ru4_shared'.split(',').forEach(k=>localStorage.removeItem(k));location.reload();}
+
+// Share badge trigger
+const _origShareWA=shareWhatsApp;
+window.shareWhatsApp=function(){sv('ru4_shared','1');checkBadges();_origShareWA();}
+const _origShareText=shareText;
+window.shareText=function(){sv('ru4_shared','1');checkBadges();_origShareText();}
+
+// Modal overlays close on tap
+['editModal','pomoEditModal','waterGoalModalEl','nameEditModal'].forEach(id=>{
+  document.getElementById(id).addEventListener('click',e=>{if(e.target===document.getElementById(id))closeModal(id);});
+});
+
+// Water goal modal shortcut
+document.querySelector('[onclick="openModal(\'waterGoalModalEl\')"]')?.setAttribute('onclick',`tempWG=waterGoal;document.getElementById('wgDisplay').textContent=tempWG;openModal('waterGoalModalEl')`);
+
+// ===== PWA =====
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;document.getElementById('installBar').style.display='flex';});
+function installApp(){if(!deferredPrompt)return;deferredPrompt.prompt();deferredPrompt.userChoice.then(c=>{if(c.outcome==='accepted')toast('🎉');deferredPrompt=null;document.getElementById('installBar').style.display='none';});}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));}
+
+// ===== BOOT =====
+applyLang();
+updateShareCard();
+</script>
+</body>
+</html>
